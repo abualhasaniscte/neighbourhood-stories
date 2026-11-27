@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neighbourhood Stories | Hear Lisbon from the people who lived it</title>
+<meta name="description" content="Small-group story sessions with older residents of Lisbon, hosted by local students who translate live.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5EFE3;--surface:#FFFCF5;--surface2:#EEE5D3;--ink:#1D2A23;--muted:#615E54;--line:#E2D7C2;
+  --green:#1F4D3A;--green-ink:#1F4D3A;--on-green:#FFFFFF;--green-soft:#DDE8DF;
+  --terra:#B4572F;--terra-ink:#A24D29;--terra-soft:#F4DFD2;--red:#B42318;--hero-text:#FFFCF5;
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141815;--surface:#1D231F;--surface2:#262E28;--ink:#ECE6D8;--muted:#A9A597;--line:#323A33;
+  --green:#2E6A4F;--green-ink:#93C9AB;--on-green:#FFFFFF;--green-soft:#22372B;
+  --terra:#C46A43;--terra-ink:#E09A78;--terra-soft:#3A2920;--red:#E5534B;color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#141815;--surface:#1D231F;--surface2:#262E28;--ink:#ECE6D8;--muted:#A9A597;--line:#323A33;
+  --green:#2E6A4F;--green-ink:#93C9AB;--on-green:#FFFFFF;--green-soft:#22372B;
+  --terra:#C46A43;--terra-ink:#E09A78;--terra-soft:#3A2920;--red:#E5534B;color-scheme:dark;}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.04}
+h2{font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.1}
+h3{font-size:1.3rem;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.eyebrow{color:var(--terra-ink);font-weight:700;font-size:.95rem;margin-bottom:10px}
+.lead{font-size:1.15rem;color:var(--muted);max-width:640px;margin-top:14px}
+.muted{color:var(--muted)}
+section{padding:84px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:14px;padding:14px 20px;font-weight:700;text-decoration:none;border:0;font-size:1rem;cursor:pointer}
+.btn.primary{background:var(--green);color:var(--on-green)}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn.light{background:#FFFCF5;color:#1F4D3A}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+.ic{width:20px;height:20px;flex:none}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.1rem}
+.mark{width:34px;height:34px;border-radius:11px 11px 11px 3px;background:var(--green);color:var(--on-green);display:grid;place-items:center}
+.links{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:.95rem}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.nav .btn{padding:10px 16px}
+@media (max-width:860px){.links{display:none}.nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{padding:0;position:relative;overflow:hidden}
+.hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:64px 22px 72px;max-width:1140px;margin:0 auto}
+.hero .loc{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:600;font-size:.9rem;margin-bottom:20px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--green-soft);color:var(--green-ink);border-radius:10px;padding:6px 10px;font-weight:600;font-size:.88rem}
+.hero-card{background:var(--surface);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(40,30,10,.12);position:relative}
+.hero-card .art{display:block;width:100%;height:240px}
+.hero-card .body{padding:20px 22px 22px}
+.stamp{position:absolute;right:18px;top:200px;width:84px;height:84px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;text-align:center;font-family:Fraunces,Georgia,serif;font-size:13px;line-height:1.1;font-weight:600;border:4px solid var(--surface);transform:rotate(-8deg)}
+.quote{font-family:Fraunces,Georgia,serif;font-size:1.25rem;line-height:1.35;margin-top:6px;padding-right:80px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.mt{display:inline-flex;align-items:center;gap:5px;font-size:.85rem;background:var(--surface2);border-radius:8px;padding:4px 9px;font-weight:600}
+@media (max-width:860px){.hero-inner{grid-template-columns:1fr;padding-top:40px}}
+
+/* steps */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:40px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+@media (max-width:900px){.grid3,.grid4{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.grid3,.grid2,.grid4{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
+.step .n{font-family:Fraunces,Georgia,serif;font-size:2.6rem;color:var(--terra-ink);line-height:1;margin-bottom:12px}
+.step h3{margin-bottom:8px}
+
+/* sessions */
+.sessions{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+@media (max-width:900px){.sessions{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.sessions{grid-template-columns:1fr}}
+.sess{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.sess .art{display:block;width:100%;height:150px}
+.sess .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.sess .who{color:var(--muted);font-size:.95rem}
+.sess .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px dashed var(--line)}
+.price{font-family:Fraunces,Georgia,serif;font-size:1.35rem;font-weight:600}
+.theme{color:var(--terra-ink);font-weight:700;font-size:.85rem}
+
+/* trust */
+.band{background:var(--green);color:var(--on-green)}
+.band .eyebrow{color:#F4C9AE}
+.band .lead{color:#DDE8DF}
+.band .card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+.band .card p{color:#E1ECE3}
+.band h3{margin:10px 0 6px}
+.tic{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.help{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:16px;background:#FFFCF5;color:#1D2A23;border-radius:20px;padding:20px 22px}
+.help b{font-family:Fraunces,Georgia,serif;font-size:1.2rem}
+.help .sos{margin-left:auto;background:#B42318;color:#fff}
+
+/* language */
+.lang .row{display:flex;gap:14px;align-items:flex-start}
+.lang .row+.row{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.lic{width:44px;height:44px;border-radius:12px;background:var(--green-soft);color:var(--green-ink);display:grid;place-items:center;flex:none}
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media (max-width:860px){.split2{grid-template-columns:1fr}}
+.caption{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px}
+.caption .o{color:var(--muted);font-size:.95rem}
+.caption .t{font-weight:600;margin-top:2px}
+.caption .line+.line{margin-top:14px}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+@media (max-width:900px){.plans{grid-template-columns:1fr}}
+.plan .amt{font-family:Fraunces,Georgia,serif;font-size:2.4rem;font-weight:600;line-height:1.1;margin:8px 0 4px}
+.plan ul{padding-left:18px;margin:14px 0 0;color:var(--muted)}
+.plan li{margin-bottom:6px}
+.plan.feat{border:2px solid var(--green)}
+.tag{display:inline-block;background:var(--terra-soft);color:var(--terra-ink);font-weight:700;font-size:.8rem;border-radius:999px;padding:3px 10px}
+.extras{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+@media (max-width:900px){.extras{grid-template-columns:1fr}}
+.extra{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+
+/* impact */
+.stat b{display:block;font-family:Fraunces,Georgia,serif;font-size:2.6rem;color:var(--green-ink);line-height:1.1}
+.sponsors{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.sponsor{border:1px dashed var(--line);border-radius:14px;padding:12px 16px;font-family:Fraunces,Georgia,serif;font-weight:600}
+.sponsor span{display:block;font-family:"DM Sans",sans-serif;font-weight:500;font-size:.85rem;color:var(--muted)}
+
+/* partners */
+.partner h3{margin:12px 0 6px}
+.partner .btn{margin-top:16px;padding:10px 14px;font-size:.92rem}
+.cities{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.city{border-radius:999px;padding:8px 14px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:.92rem}
+.city.live{background:var(--green);color:var(--on-green);border-color:var(--green)}
+
+/* cta + footer */
+.cta{background:var(--terra);color:#FFF8EE;border-radius:28px;padding:48px 36px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center}
+.cta p{color:#FFF8EE;margin-top:10px}
+.cta .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+@media (max-width:860px){.cta{grid-template-columns:1fr}.cta .btns{justify-content:flex-start}}
+footer{padding:48px 0 64px;border-top:1px solid var(--line);margin-top:84px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+@media (max-width:860px){.fgrid{grid-template-columns:1fr 1fr}}
+footer h4{margin:0 0 10px;font-size:.95rem}
+footer a{display:block;text-decoration:none;color:var(--muted);margin-bottom:6px}
+footer .small{font-size:.88rem;color:var(--muted);margin-top:28px}
+
+.appov{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.appov.on{display:flex}
+.appbar{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--surface);flex:none}
+.appbar button{border:0;background:var(--surface2);color:var(--ink);border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+.appbar span{font-weight:600;color:var(--muted);font-size:.9rem}
+.appov iframe{flex:1;width:100%;border:0;background:var(--bg)}
+body.lock{overflow:hidden}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="mark"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Neighbourhood Stories</a>
+    <nav class="links" aria-label="Main"><a href="#how">How it works</a><a href="#sessions">Stories</a><a href="#trust">Trust and safety</a><a href="#pricing">Pricing</a><a href="#partners">Partners</a></nav>
+    <a class="btn primary" href="#app" data-app>Open the app</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="loc"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Now live in Lisboa, Portugal</span>
+      <h1>Hear Lisbon from the people who lived it.</h1>
+      <p class="lead">Small-group story sessions with older residents of Alfama, Mouraria, Graça and Cais do Sodré. A local host guides the walk and translates every word, live.</p>
+      <div class="ctas"><a class="btn primary" href="#app" data-app>Find a story session</a><a class="btn ghost" href="#how">How it works</a></div>
+      <div class="badges"><span class="badge">Max 4 guests</span><span class="badge">Care partner supervised</span><span class="badge">Translated live</span><span class="badge">Government-Verified</span></div>
+    </div>
+    <div class="hero-card">
+      <svg class="art" id="heroArt" aria-hidden="true"></svg>
+      <div class="stamp">Care partner<br>supervised</div>
+      <div class="body">
+        <p class="theme">Flagship experience</p>
+        <p class="quote">“When I was nine, this street had three bakeries and no cars.”</p>
+        <p class="muted" style="margin-top:8px">Lurdes, 81, on A Morning of Stories in Alfama</p>
+        <div class="meta"><span class="mt">€35 per person</span><span class="mt">2.5 hours</span><span class="mt">English or French</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="padding-top:40px">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>Three steps to the real Lisbon</h2>
+    <div class="grid3">
+      <div class="card step"><div class="n">1</div><h3>Get matched</h3><p class="muted">Pick the themes you love, from history and traditions to old trades, and the language you speak. We match you with storytellers.</p></div>
+      <div class="card step"><div class="n">2</div><h3>Verify and book</h3><p class="muted">A quick ID and selfie check, a signed Code of Conduct, and you choose a date. Full dates have a waitlist.</p></div>
+      <div class="card step"><div class="n">3</div><h3>Meet, listen, stay in touch</h3><p class="muted">Walk the neighbourhood, hear the stories, then leave a review, send a thank-you letter and keep listening from home.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="sessions" style="padding-top:20px">
+  <div class="wrap">
+    <p class="eyebrow">Story sessions</p>
+    <h2>Lisbon’s memory, told by its neighbours</h2>
+    <p class="lead">Every session is led by a verified local host and planned with a care home or senior association.</p>
+    <div class="sessions" id="sessionGrid"></div>
+  </div>
+</section>
+
+<section id="trust" class="band">
+  <div class="wrap">
+    <p class="eyebrow">Trust and safety</p>
+    <h2>Trust is built in, not added on</h2>
+    <p class="lead">Older residents are hosts, not attractions. Every rule below protects them, our hosts and you.</p>
+    <div class="grid3" id="trustGrid"></div>
+    <div class="help"><div><b>24/7 coordinator support</b><p class="muted" style="color:#615E54">Call, report a concern or stop a session at any time. In an emergency, call 112 first.</p></div><a class="btn sos" href="#app" data-app>Get help in the app</a></div>
+  </div>
+</section>
+
+<section id="language">
+  <div class="wrap split2">
+    <div>
+      <p class="eyebrow">Language</p>
+      <h2>Stories in Portuguese, understood in your language</h2>
+      <div class="card lang" style="margin-top:28px">
+        <div class="row"><div class="lic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><h3>Your host translates live</h3><p class="muted">Included in every ticket. Hosts are local students and residents who speak English, French, German, Spanish or Italian.</p></div></div>
+        <div class="row"><div class="lic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><h3>AI backup on the host’s device</h3><p class="muted">For an unclear word or local expression, so your phone stays in your pocket.</p></div></div>
+        <div class="row"><div class="lic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div><h3>Professional translator</h3><p class="muted">For other languages or private sessions: €20 an hour for the whole group, 25% off with Premium.</p></div></div>
+      </div>
+    </div>
+    <div class="caption" aria-label="Example of live translation">
+      <p class="muted" style="font-weight:600;margin-bottom:14px">From Portuguese, during a session</p>
+      <div class="line"><p class="o">Quando eu tinha nove anos, esta rua tinha três padarias e nenhum carro.</p><p class="t">When I was nine, this street had three bakeries and no cars.</p></div>
+      <div class="line"><p class="o">Conhecíamos cada vizinho pelo som dos passos na escada.</p><p class="t">We knew every neighbour by the sound of their steps on the stairs.</p></div>
+      <div class="line"><p class="o">Hoje conto estas histórias para que a rua se lembre de si mesma.</p><p class="t">Now I tell these stories so the street remembers itself.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="padding-top:20px">
+  <div class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h2>Simple prices, no surprises</h2>
+    <p class="lead">Browsing is free. Free cancellation up to 48 hours before your session.</p>
+    <div class="plans">
+      <div class="card plan"><h3>Story session</h3><p class="amt">€25 to €40</p><p class="muted">per person, 2 to 2.5 hours</p><ul><li>Walk and storytelling session</li><li>Live translation by your host</li><li>Care partner supervision</li></ul></div>
+      <div class="card plan feat"><span class="tag">Most popular</span><h3 style="margin-top:10px">Premium</h3><p class="amt">€9.99</p><p class="muted">a month, for long stays and listening from home</p><ul><li>Priority booking and early access</li><li>Full story archive and videos</li><li>Priority host chat</li><li>25% off a professional translator</li><li>Partner discounts</li></ul></div>
+      <div class="card plan"><h3>Trip pass</h3><p class="amt">€7.99</p><p class="muted">for 14 days, no subscription</p><ul><li>All Premium benefits</li><li>Made for short visits</li><li>No renewal to cancel</li></ul></div>
+    </div>
+    <div class="extras">
+      <div class="card extra"><div><h3>Memory Pack</h3><p class="muted">10 to 15 edited photos and a short story highlight, within 48 hours.</p></div><span class="price">+€12</span></div>
+      <div class="card extra"><div><h3>Gift a Story</h3><p class="muted">Prepaid vouchers for family, friends or company teams.</p></div><span class="price">€35+</span></div>
+      <div class="card extra"><div><h3>Concierge</h3><p class="muted">Stays, museums, ferries, cafés, fado houses and transfers, with member deals.</p></div><span class="price">In app</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="impact" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <p class="eyebrow">Impact in Lisbon</p>
+    <h2>Tourism that fights loneliness</h2>
+    <p class="lead">Every session gives an older resident company, recognition and a reason to share what they remember.</p>
+    <div class="grid4">
+      <div class="card stat"><b>1,284</b><span class="muted">hours spent together across generations</span></div>
+      <div class="card stat"><b>212</b><span class="muted">local stories archived with consent</span></div>
+      <div class="card stat"><b>327</b><span class="muted">supervised sessions, max 4 guests each</span></div>
+      <div class="card stat"><b>4</b><span class="muted">care partners across four neighbourhoods</span></div>
+    </div>
+    <p class="muted" style="margin-top:32px;font-weight:600">Supported by</p>
+    <div class="sponsors"><div class="sponsor">Fundação Laços<span>Social innovation grant</span></div><div class="sponsor">Rede Turismo Responsável<span>Sustainable tourism partner</span></div><div class="sponsor">Academia de Turismo do Tejo<span>Student host programme</span></div></div>
+  </div>
+</section>
+
+<section id="partners">
+  <div class="wrap">
+    <p class="eyebrow">Partners</p>
+    <h2>Built with the neighbourhood</h2>
+    <div class="grid4">
+      <div class="card partner"><span class="tag">Paid role</span><h3>Hosts</h3><p class="muted">Students and locals who guide, translate and lead sessions. Training included, and you earn from every booking.</p><a class="btn ghost" href="#app" data-app>Become a host</a></div>
+      <div class="card partner"><span class="tag">Partnership</span><h3>Care homes</h3><p class="muted">Choose which residents take part, control consent with one switch, and receive activity funding.</p><a class="btn ghost" href="#contact">Partner with us</a></div>
+      <div class="card partner"><span class="tag">Free to join</span><h3>Local venues</h3><p class="muted">Hotels, cafés, museums and fado houses join the concierge for free and welcome our guests.</p><a class="btn ghost" href="#contact">List your venue</a></div>
+      <div class="card partner"><span class="tag">Impact</span><h3>Sponsors</h3><p class="muted">Cities, foundations and companies that want visitors to support older residents and quieter neighbourhoods.</p><a class="btn ghost" href="#contact">Become a sponsor</a></div>
+    </div>
+    <p class="muted" style="margin-top:40px;font-weight:600">Cities</p>
+    <div class="cities"><span class="city live">Lisboa, live now</span><span class="city">Porto, coming soon</span><span class="city">Barcelona, coming soon</span><span class="city">Rome, coming soon</span><span class="city">Kraków, coming soon</span><span class="city">Berlin, coming soon</span></div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <div><h2>Your first story is waiting in Alfama</h2><p>Book a session, or partner with us to bring stories to your neighbourhood.</p></div>
+      <div class="btns"><a class="btn light" href="#app" data-app>Open the app</a><a class="btn" style="background:rgba(255,255,255,.16);color:#fff" href="mailto:hello@neighbourhoodstories.example">Contact us</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="brand" href="#top" style="color:var(--ink)"><span class="mark"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Neighbourhood Stories</a><p class="muted" style="margin-top:12px">Authentic local experiences with the people who remember the city best.</p></div>
+      <div><h4>Explore</h4><a href="#sessions">Story sessions</a><a href="#pricing">Pricing</a><a href="#language">Language</a></div>
+      <div><h4>Safety</h4><a href="#trust">Trust and safety</a><a href="#trust">24/7 support</a><a href="#trust">Code of Conduct</a></div>
+      <div><h4>Partners</h4><a href="#partners">Hosts</a><a href="#partners">Care homes</a><a href="#partners">Venues and sponsors</a></div>
+    </div>
+    <p class="small">© 2026 Neighbourhood Stories. Lisboa, Portugal.</p>
+  </div>
+</footer>
+<div class="appov" id="appov" role="dialog" aria-modal="true" aria-label="Neighbourhood Stories app"><div class="appbar"><button type="button" id="appclose">Back to website</button><span>Neighbourhood Stories app</span></div><iframe id="appframe" title="Neighbourhood Stories app" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
+&lt;title&gt;Neighbourhood Stories&lt;/title&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+:root{
+  --bg:#F5EFE3;--surface:#FFFCF5;--surface2:#EEE5D3;--ink:#1D2A23;--muted:#67645A;--line:#E2D7C2;
+  --green:#1F4D3A;--green-ink:#1F4D3A;--on-green:#FFFFFF;--green-soft:#DDE8DF;
+  --terra:#B4572F;--terra-soft:#F4DFD2;--red:#B42318;--red-soft:#FBE3DF;--page:#E5DCCB;--frame:#1A1C1A;
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=&quot;light&quot;]){
+  --bg:#161A17;--surface:#1F2520;--surface2:#283029;--ink:#ECE6D8;--muted:#A6A294;--line:#343C35;
+  --green:#2E6A4F;--green-ink:#93C9AB;--on-green:#FFFFFF;--green-soft:#22372B;
+  --terra:#D98660;--terra-soft:#3A2920;--red:#D9443A;--red-soft:#3A1F1C;--page:#0F1210;--frame:#000;color-scheme:dark;}}
+:root[data-theme=&quot;dark&quot;]{
+  --bg:#161A17;--surface:#1F2520;--surface2:#283029;--ink:#ECE6D8;--muted:#A6A294;--line:#343C35;
+  --green:#2E6A4F;--green-ink:#93C9AB;--on-green:#FFFFFF;--green-soft:#22372B;
+  --terra:#D98660;--terra-soft:#3A2920;--red:#D9443A;--red-soft:#3A1F1C;--page:#0F1210;--frame:#000;color-scheme:dark;}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{height:100%;margin:0;background:var(--page);color:var(--ink);font-family:&quot;DM Sans&quot;,system-ui,-apple-system,&quot;Segoe UI&quot;,sans-serif;font-size:14px;line-height:1.45;display:flex;align-items:center;justify-content:center;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,label:focus-within{outline:2px solid var(--terra);outline-offset:2px}
+.device{position:relative;width:100%;height:100%;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+.status{display:none}
+@media (min-width:520px){
+  body{padding:20px}
+  .device{width:390px;height:min(844px,100%);border-radius:48px;border:11px solid var(--frame);box-shadow:0 30px 70px rgba(30,20,5,.28)}
+  .status{display:flex;justify-content:space-between;align-items:center;padding:12px 28px 2px;font-weight:600;font-size:13px}
+}
+.ic{width:18px;height:18px;flex:none}
+.ic.s{width:14px;height:14px}.ic.l{width:24px;height:24px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0;letter-spacing:-.01em}
+.h1{font-size:27px;line-height:1.12}
+.h2{font-size:20px;line-height:1.2}
+.h3{font-size:16.5px;line-height:1.25}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+
+/* top bar */
+.topbar{display:flex;align-items:center;gap:8px;padding:8px 14px 10px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px}
+.mark{width:32px;height:32px;border-radius:10px 10px 10px 2px;background:var(--green);color:var(--on-green);display:grid;place-items:center}
+.brand b{font-family:Fraunces,Georgia,serif;font-size:15px;font-weight:600;display:block;line-height:1.05}
+.vbadge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;color:var(--green-ink);background:var(--green-soft);padding:2px 7px 2px 5px;border-radius:999px;margin-top:3px}
+.sos{margin-left:auto;display:inline-flex;align-items:center;gap:5px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:8px 11px;font-weight:700;font-size:12px}
+
+.screen{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:18px}
+.pad{padding:16px}
+.hello{margin:4px 0 14px}
+.hello .who{color:var(--terra);font-weight:600;margin-bottom:4px}
+
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 12px;color:var(--muted)}
+.search input{border:0;background:transparent;flex:1;font:inherit;color:var(--ink);outline:none;min-width:0}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:12px 16px 2px;margin:0 -16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:500}
+.chip.on{background:var(--green);border-color:var(--green);color:var(--on-green)}
+
+/* experience cards */
+.feature{margin:6px 16px 18px;background:var(--surface);border-radius:22px;overflow:hidden;border:1px solid var(--line);text-align:left;width:calc(100% - 32px);padding:0;display:block}
+.feature .art{display:block;width:100%;height:170px}
+.feature .body{padding:14px 16px 16px;position:relative}
+.stamp{position:absolute;right:14px;top:-34px;width:68px;height:68px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;text-align:center;font-family:Fraunces,Georgia,serif;font-size:11px;line-height:1.1;font-weight:600;border:3px solid var(--surface);transform:rotate(-8deg)}
+.flag{display:inline-block;font-size:12px;font-weight:600;color:var(--terra);margin-bottom:4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mt{display:inline-flex;align-items:center;gap:5px;font-size:12px;background:var(--surface2);border-radius:8px;padding:4px 8px;font-weight:500}
+.mt.g{background:var(--green-soft);color:var(--green-ink)}
+.mt.t{background:var(--terra-soft);color:var(--terra)}
+.price{font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:600}
+.row{display:flex;align-items:center;gap:10px}
+.sp{justify-content:space-between}
+.sec{display:flex;align-items:baseline;justify-content:space-between;padding:4px 16px 8px}
+.list{display:flex;flex-direction:column;gap:10px;padding:0 16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:left;width:100%}
+.xcard{display:flex;gap:12px;align-items:stretch}
+.xcard .thumb{width:92px;flex:none;border-radius:12px;overflow:hidden}
+.xcard .thumb svg{width:100%;height:100%;display:block}
+.xcard h3{font-size:15px;margin-bottom:4px}
+.empty{padding:30px 22px;text-align:center}
+
+/* bottom nav */
+.tabbar{display:flex;border-top:1px solid var(--line);background:var(--surface);padding:6px 4px 8px}
+.tab{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--muted);padding:6px 0;position:relative}
+.tab.on{color:var(--green-ink)}
+.tab.on::before{content:&quot;&quot;;position:absolute;top:-7px;width:28px;height:3px;border-radius:0 0 3px 3px;background:var(--terra)}
+.tab .dot{position:absolute;top:3px;right:calc(50% - 16px);width:7px;height:7px;border-radius:50%;background:var(--terra)}
+
+/* sheet */
+.backdrop{position:absolute;inset:0;background:rgba(15,20,15,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.backdrop.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:93%;background:var(--bg);border-radius:24px 24px 0 0;z-index:21;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
+.sheet.on{transform:none}
+.grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:8px auto 0;flex:none}
+.sbody{overflow-y:auto;padding:12px 16px 18px;flex:1}
+.shead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.x{border:0;background:var(--surface2);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none}
+.sfoot{border-top:1px solid var(--line);padding:12px 16px;background:var(--surface);display:flex;align-items:center;gap:12px;flex:none}
+@media (prefers-reduced-motion:reduce){.sheet,.backdrop{transition:none}}
+
+.btn{border:0;border-radius:14px;padding:13px 16px;font-weight:700;font-size:14.5px;background:var(--green);color:var(--on-green);display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn.full{width:100%}
+.btn.ghost{background:var(--surface2);color:var(--ink)}
+.btn.terra{background:var(--terra);color:#fff}
+.btn.red{background:var(--red);color:#fff}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:11px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.grow{flex:1}
+
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.tb{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.3}
+.tb .ic{color:var(--green-ink);margin-top:1px}
+.tb b{display:block;font-size:13px}
+.tl{list-style:none;padding:0;margin:8px 0 0;position:relative}
+.tl li{display:flex;gap:12px;padding-bottom:12px;position:relative}
+.tl li::before{content:&quot;&quot;;position:absolute;left:44px;top:18px;bottom:-2px;width:1px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl .tm{width:38px;flex:none;font-weight:700;font-size:12.5px;color:var(--terra);padding-top:1px}
+.tl .pt{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none;margin-top:5px;position:relative;z-index:1}
+.person{display:flex;gap:12px;align-items:flex-start}
+.av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:17px;color:#fff}
+.vchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.vc{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:var(--green-ink);background:var(--green-soft);border-radius:6px;padding:2px 6px}
+.vc.t{color:var(--terra);background:var(--terra-soft)}
+.rule{background:var(--terra-soft);border-radius:14px;padding:12px;display:flex;gap:10px;margin:12px 0}
+.rule .ic{color:var(--terra)}
+.lbl{font-weight:700;font-size:13px;margin:16px 0 6px}
+
+.steps{display:flex;gap:6px;margin-bottom:14px}
+.steps i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.steps i.on{background:var(--green)}
+.kyc{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.kyc .kic{width:40px;height:40px;border-radius:12px;background:var(--surface2);display:grid;place-items:center;flex:none}
+.kyc.ok .kic{background:var(--green-soft);color:var(--green-ink)}
+.ok-t{color:var(--green-ink);font-weight:700;font-size:12.5px;display:inline-flex;align-items:center;gap:4px}
+.spin{width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--green);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.coc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+.coc ul{margin:6px 0 10px;padding-left:18px}
+.coc li{margin-bottom:4px;font-size:13px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:13px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--green);margin:0;flex:none}
+
+.stepper{display:flex;align-items:center;gap:4px;background:var(--surface2);border-radius:12px;padding:4px}
+.stepper button{border:0;background:var(--surface);width:34px;height:34px;border-radius:9px;display:grid;place-items:center}
+.stepper button:disabled{opacity:.35}
+.stepper span{min-width:28px;text-align:center;font-weight:700;font-size:16px}
+.opt{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.opt.on{border-color:var(--green)}
+.sw{position:relative;width:46px;height:28px;flex:none;border:0;border-radius:999px;background:var(--line);padding:0;transition:background .15s}
+.sw::after{content:&quot;&quot;;position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+.sw[aria-checked=&quot;true&quot;]{background:var(--green)}
+.sw[aria-checked=&quot;true&quot;]::after{transform:translateX(18px)}
+.field{display:flex;gap:8px}
+.field input,.inp,textarea,select{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 12px;font:inherit;color:var(--ink)}
+textarea{width:100%;resize:vertical;min-height:80px}
+.inp{width:100%;margin-bottom:8px}
+.sum{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}
+.sum .ln{display:flex;justify-content:space-between;padding:3px 0;font-size:13.5px}
+.sum .tot{border-top:1px dashed var(--line);margin-top:6px;padding-top:8px;font-weight:700;font-size:15px}
+.split{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:10px 0 8px}
+.split i{display:block;height:100%}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:11.5px}
+.legend div{display:flex;flex-direction:column}
+.legend b{font-size:14px}
+.sw-dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.good{color:var(--green-ink);font-weight:600}
+
+/* pass */
+.pass{margin:4px 16px 16px;background:var(--green);color:var(--on-green);border-radius:22px;padding:16px;position:relative;overflow:hidden}
+.pass::after{content:&quot;&quot;;position:absolute;left:-12px;right:-12px;top:168px;border-top:2px dashed rgba(255,255,255,.35)}
+.pass .qrw{background:#fff;border-radius:14px;padding:10px;width:150px;margin:24px auto 8px}
+.qr{display:block;width:100%;height:auto}
+.pass .mt{background:rgba(255,255,255,.14);color:#fff}
+.vault{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.vault div{aspect-ratio:1;border-radius:10px;overflow:hidden;position:relative}
+.vault svg{width:100%;height:100%;display:block}
+.locked{position:relative}
+.locked .vault{filter:blur(5px) saturate(.6);opacity:.7}
+.lockover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;gap:8px}
+.lockover .lk{width:44px;height:44px;border-radius:50%;background:var(--surface);display:grid;place-items:center;border:1px solid var(--line)}
+
+.player{border-radius:16px;overflow:hidden;position:relative;background:#1b231e;color:#fff}
+.player .art{display:block;width:100%;height:170px;opacity:.55}
+.player .cap{position:absolute;left:14px;right:14px;top:58px;font-family:Fraunces,Georgia,serif;font-size:16px;line-height:1.3;text-shadow:0 1px 8px rgba(0,0,0,.6);min-height:42px}
+.player .who{position:absolute;left:14px;top:12px;font-size:12px;font-weight:600;background:rgba(0,0,0,.4);padding:3px 8px;border-radius:6px}
+.player .ctl{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#141a16}
+.pbtn{width:38px;height:38px;border-radius:50%;border:0;background:var(--terra);color:#fff;display:grid;place-items:center;flex:none}
+.prog{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--terra)}
+.tmr{font-size:11.5px;opacity:.85;min-width:66px;text-align:right}
+.pv{font-size:10.5px;font-weight:700;background:rgba(255,255,255,.18);padding:2px 6px;border-radius:5px}
+
+/* concierge */
+.pcard{display:flex;gap:12px;align-items:flex-start}
+.pic{width:46px;height:46px;border-radius:13px;background:var(--terra-soft);color:var(--terra);display:grid;place-items:center;flex:none}
+.tagv{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--green-ink)}
+.note{background:var(--surface2);border-radius:14px;padding:12px;font-size:12.5px;margin:14px 16px 0}
+
+/* stories */
+.prem{margin:4px 16px 14px;border-radius:20px;padding:16px;background:var(--terra);color:#fff}
+.prem ul{margin:8px 0 12px;padding-left:18px;font-size:13px}
+.prem .btn{background:#fff;color:var(--terra)}
+.story{display:flex;gap:12px;align-items:center}
+.sicon{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--green-soft);color:var(--green-ink);flex:none}
+.plan{display:flex;gap:8px;margin:12px 0}
+.plan button{flex:1;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:12px}
+.plan button.on{border-color:var(--green)}
+
+/* profile */
+.safety{margin:0 16px 16px;border-radius:20px;background:var(--red-soft);border:1.5px solid var(--red);padding:14px}
+.safety h3{color:var(--red);display:flex;align-items:center;gap:6px}
+.sgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px}
+.sgrid button{border:0;border-radius:12px;background:var(--red);color:#fff;padding:10px 4px;font-weight:700;font-size:11.5px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.sgrid button.alt{background:var(--surface);color:var(--red);border:1px solid var(--red)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat b{font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:600;display:block;line-height:1.1;color:var(--green-ink)}
+.bar{height:6px;background:var(--surface2);border-radius:4px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--terra)}
+.rev{border-bottom:1px solid var(--line);padding:10px 0}
+.rev:last-child{border-bottom:0}
+.stars{color:var(--terra);display:inline-flex;gap:1px}
+.seg{display:flex;background:var(--surface2);border-radius:12px;padding:3px;gap:3px;margin-bottom:8px}
+.seg button{flex:1;border:0;background:none;border-radius:9px;padding:7px 4px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--surface);color:var(--ink)}
+details.card summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.card summary::-webkit-details-marker{display:none}
+details.card[open] summary .ic{transform:rotate(90deg)}
+.tier{padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+.tier:first-of-type{margin-top:10px}
+
+.gift{border-radius:18px;padding:16px;background:var(--green);color:#fff;position:relative;overflow:hidden;min-height:150px}
+.gift .amt{font-family:Fraunces,Georgia,serif;font-size:38px;font-weight:600}
+.gift .code{font-weight:700;letter-spacing:.06em;background:rgba(255,255,255,.15);display:inline-block;padding:4px 8px;border-radius:7px;margin-top:10px}
+.amts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.amts button{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 0;font-weight:700}
+.amts button.on{border-color:var(--green);background:var(--green-soft);color:var(--green-ink)}
+.chat{display:flex;flex-direction:column;gap:8px;min-height:220px}
+.msg{max-width:80%;padding:9px 12px;border-radius:14px;font-size:13.5px}
+.msg.me{align-self:flex-end;background:var(--green);color:var(--on-green);border-bottom-right-radius:4px}
+.msg.them{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
+.toast{position:absolute;left:16px;right:16px;bottom:84px;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:14px;font-weight:600;font-size:13px;z-index:40;opacity:0;transform:translateY(10px);transition:all .2s;pointer-events:none;display:flex;gap:8px;align-items:center}
+.toast.on{opacity:1;transform:none}
+.done{text-align:center;padding:10px 4px}
+.done .big{width:64px;height:64px;border-radius:50%;background:var(--green-soft);color:var(--green-ink);display:grid;place-items:center;margin:6px auto 12px}
+.starpick{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.starpick button{border:0;background:none;color:var(--line);padding:2px}
+.starpick button.on{color:var(--terra)}
+.demo{font-size:11px;color:var(--muted);padding:14px 16px 0;text-align:center}
+.wrapchips{display:flex;flex-wrap:wrap;gap:7px}
+.matchcard{display:flex;align-items:center;gap:12px;margin:12px 16px 0;width:calc(100% - 32px)}
+.matchbar{margin:12px 16px 0;background:var(--green-soft);color:var(--green-ink);border-radius:12px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:600}
+.matchbar span{display:inline-flex;align-items:center;gap:5px}
+.matchbar button{border:0;background:none;color:inherit;text-decoration:underline;font-weight:700}
+.dates{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.dates button{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 6px;text-align:left;font-size:12px}
+.dates button.on{border-color:var(--green);background:var(--green-soft)}
+.dates button b{display:block;font-size:13px}
+.dates .full{color:var(--terra);font-weight:600}
+.tellers{display:flex;gap:10px;overflow-x:auto;padding:0 16px 4px;scrollbar-width:none}
+.tellers::-webkit-scrollbar{display:none}
+.teller{flex:none;width:120px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.teller .av{margin:0 auto 6px}
+.sponsors{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sponsor{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:12px;font-size:12.5px;min-height:64px}
+.sponsor b{display:block;font-family:Fraunces,Georgia,serif;font-size:14px}
+.paused{background:var(--surface2);color:var(--muted)}
+.radio{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none}
+.radio.on{border:6px solid var(--green)}
+.cityb{margin-top:8px;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:600}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;device&quot; id=&quot;device&quot;&gt;
+  &lt;div class=&quot;status&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;9:41&lt;/span&gt;&lt;span&gt;5G&lt;/span&gt;&lt;/div&gt;
+  &lt;header class=&quot;topbar&quot;&gt;
+    &lt;div class=&quot;brand&quot;&gt;
+      &lt;div class=&quot;mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;path d=&quot;M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;b&gt;Neighbourhood Stories&lt;/b&gt;&lt;span class=&quot;vbadge&quot; id=&quot;govBadge&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;button class=&quot;sos&quot; data-a=&quot;safety&quot; aria-label=&quot;24/7 coordinator support and report or stop session&quot;&gt;&lt;/button&gt;
+  &lt;/header&gt;
+  &lt;main class=&quot;screen&quot; id=&quot;screen&quot;&gt;&lt;/main&gt;
+  &lt;nav class=&quot;tabbar&quot; id=&quot;tabbar&quot; aria-label=&quot;Main&quot;&gt;&lt;/nav&gt;
+  &lt;div class=&quot;backdrop&quot; id=&quot;backdrop&quot; data-a=&quot;close&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;sheet&quot; id=&quot;sheet&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot;&gt;&lt;div class=&quot;grab&quot;&gt;&lt;/div&gt;&lt;div class=&quot;sbody&quot; id=&quot;sbody&quot;&gt;&lt;/div&gt;&lt;div id=&quot;sfoot&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;toast&quot; id=&quot;toast&quot; role=&quot;status&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+const P={
+shield:&#x27;&lt;path d=&quot;M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z&quot;/&gt;&lt;path d=&quot;m9 12 2 2 4-4&quot;/&gt;&#x27;,
+search:&#x27;&lt;circle cx=&quot;11&quot; cy=&quot;11&quot; r=&quot;8&quot;/&gt;&lt;path d=&quot;m21 21-4.3-4.3&quot;/&gt;&#x27;,
+compass:&#x27;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;10&quot;/&gt;&lt;polygon points=&quot;16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76&quot;/&gt;&#x27;,
+bell:&#x27;&lt;path d=&quot;M3 18h18&quot;/&gt;&lt;path d=&quot;M5 18a7 7 0 0 1 14 0&quot;/&gt;&lt;path d=&quot;M12 8V6M10 6h4&quot;/&gt;&#x27;,
+qr:&#x27;&lt;rect x=&quot;3&quot; y=&quot;3&quot; width=&quot;7&quot; height=&quot;7&quot; rx=&quot;1&quot;/&gt;&lt;rect x=&quot;14&quot; y=&quot;3&quot; width=&quot;7&quot; height=&quot;7&quot; rx=&quot;1&quot;/&gt;&lt;rect x=&quot;3&quot; y=&quot;14&quot; width=&quot;7&quot; height=&quot;7&quot; rx=&quot;1&quot;/&gt;&lt;path d=&quot;M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3&quot;/&gt;&#x27;,
+head:&#x27;&lt;path d=&quot;M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3&quot;/&gt;&#x27;,
+user:&#x27;&lt;circle cx=&quot;12&quot; cy=&quot;8&quot; r=&quot;5&quot;/&gt;&lt;path d=&quot;M20 21a8 8 0 0 0-16 0&quot;/&gt;&#x27;,
+clock:&#x27;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;10&quot;/&gt;&lt;path d=&quot;M12 6v6l4 2&quot;/&gt;&#x27;,
+users:&#x27;&lt;path d=&quot;M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2&quot;/&gt;&lt;circle cx=&quot;9&quot; cy=&quot;7&quot; r=&quot;4&quot;/&gt;&lt;path d=&quot;M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75&quot;/&gt;&#x27;,
+heart:&#x27;&lt;path d=&quot;M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z&quot;/&gt;&#x27;,
+lock:&#x27;&lt;rect x=&quot;3&quot; y=&quot;11&quot; width=&quot;18&quot; height=&quot;11&quot; rx=&quot;2&quot;/&gt;&lt;path d=&quot;M7 11V7a5 5 0 0 1 10 0v4&quot;/&gt;&#x27;,
+camoff:&#x27;&lt;path d=&quot;m2 2 20 20&quot;/&gt;&lt;path d=&quot;M7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16&quot;/&gt;&lt;path d=&quot;M9.5 4h5L17 7h3a2 2 0 0 1 2 2v7.5&quot;/&gt;&lt;path d=&quot;M14.12 15.12A3 3 0 1 1 9.88 10.88&quot;/&gt;&#x27;,
+cam:&#x27;&lt;path d=&quot;M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;13&quot; r=&quot;3&quot;/&gt;&#x27;,
+phone:&#x27;&lt;path d=&quot;M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z&quot;/&gt;&#x27;,
+alert:&#x27;&lt;path d=&quot;m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3&quot;/&gt;&lt;path d=&quot;M12 9v4M12 17h.01&quot;/&gt;&#x27;,
+check:&#x27;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&#x27;,
+x:&#x27;&lt;path d=&quot;M18 6 6 18M6 6l12 12&quot;/&gt;&#x27;,
+chev:&#x27;&lt;path d=&quot;m9 18 6-6-6-6&quot;/&gt;&#x27;,
+star:&#x27;&lt;polygon points=&quot;12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2&quot; fill=&quot;currentColor&quot;/&gt;&#x27;,
+pin:&#x27;&lt;path d=&quot;M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;10&quot; r=&quot;3&quot;/&gt;&#x27;,
+gift:&#x27;&lt;rect x=&quot;3&quot; y=&quot;8&quot; width=&quot;18&quot; height=&quot;4&quot; rx=&quot;1&quot;/&gt;&lt;path d=&quot;M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C9.5 3 12 8 12 8s2.5-5 4.5-5a2.5 2.5 0 0 1 0 5&quot;/&gt;&#x27;,
+plus:&#x27;&lt;path d=&quot;M5 12h14M12 5v14&quot;/&gt;&#x27;,minus:&#x27;&lt;path d=&quot;M5 12h14&quot;/&gt;&#x27;,
+bed:&#x27;&lt;path d=&quot;M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9&quot;/&gt;&#x27;,
+landmark:&#x27;&lt;path d=&quot;M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z&quot;/&gt;&#x27;,
+ship:&#x27;&lt;path d=&quot;M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1&quot;/&gt;&lt;path d=&quot;M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76&quot;/&gt;&lt;path d=&quot;M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6M12 10v4M12 2v3&quot;/&gt;&#x27;,
+ticket:&#x27;&lt;path d=&quot;M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z&quot;/&gt;&lt;path d=&quot;M13 5v2M13 17v2M13 11v2&quot;/&gt;&#x27;,
+coffee:&#x27;&lt;path d=&quot;M10 2v2M14 2v2M6 2v2M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1&quot;/&gt;&#x27;,
+car:&#x27;&lt;path d=&quot;M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2&quot;/&gt;&lt;circle cx=&quot;7&quot; cy=&quot;17&quot; r=&quot;2&quot;/&gt;&lt;path d=&quot;M9 17h6&quot;/&gt;&lt;circle cx=&quot;17&quot; cy=&quot;17&quot; r=&quot;2&quot;/&gt;&#x27;,
+play:&#x27;&lt;polygon points=&quot;7 4 20 12 7 20 7 4&quot; fill=&quot;currentColor&quot;/&gt;&#x27;,
+pause:&#x27;&lt;rect x=&quot;6&quot; y=&quot;4&quot; width=&quot;4&quot; height=&quot;16&quot; fill=&quot;currentColor&quot;/&gt;&lt;rect x=&quot;14&quot; y=&quot;4&quot; width=&quot;4&quot; height=&quot;16&quot; fill=&quot;currentColor&quot;/&gt;&#x27;,
+idcard:&#x27;&lt;rect x=&quot;2&quot; y=&quot;5&quot; width=&quot;20&quot; height=&quot;14&quot; rx=&quot;2&quot;/&gt;&lt;circle cx=&quot;8&quot; cy=&quot;11&quot; r=&quot;2&quot;/&gt;&lt;path d=&quot;M14 10h4M14 14h4M5 16c.5-1 1.6-1.5 3-1.5s2.5.5 3 1.5&quot;/&gt;&#x27;,
+face:&#x27;&lt;path d=&quot;M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2&quot;/&gt;&lt;path d=&quot;M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01&quot;/&gt;&#x27;,
+doc:&#x27;&lt;path d=&quot;M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z&quot;/&gt;&lt;path d=&quot;M14 2v6h6M8 13h8M8 17h5&quot;/&gt;&#x27;,
+umbrella:&#x27;&lt;path d=&quot;M22 12a10 10 0 0 0-20 0Z&quot;/&gt;&lt;path d=&quot;M12 12v8a2 2 0 0 0 4 0M12 2v1&quot;/&gt;&#x27;,
+msg:&#x27;&lt;path d=&quot;M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z&quot;/&gt;&#x27;,
+stop:&#x27;&lt;polygon points=&quot;7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2&quot;/&gt;&lt;rect x=&quot;9&quot; y=&quot;9&quot; width=&quot;6&quot; height=&quot;6&quot;/&gt;&#x27;,
+handshake:&#x27;&lt;path d=&quot;m11 17 2 2a1 1 0 1 0 3-3&quot;/&gt;&lt;path d=&quot;m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4&quot;/&gt;&lt;path d=&quot;m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8&quot;/&gt;&#x27;,
+video:&#x27;&lt;path d=&quot;m22 8-6 4 6 4V8Z&quot;/&gt;&lt;rect x=&quot;2&quot; y=&quot;6&quot; width=&quot;14&quot; height=&quot;12&quot; rx=&quot;2&quot;/&gt;&#x27;,
+music:&#x27;&lt;path d=&quot;M9 18V5l12-2v13&quot;/&gt;&lt;circle cx=&quot;6&quot; cy=&quot;18&quot; r=&quot;3&quot;/&gt;&lt;circle cx=&quot;18&quot; cy=&quot;16&quot; r=&quot;3&quot;/&gt;&#x27;
+};
+const I=(n,c=&#x27;&#x27;)=&gt;`&lt;svg class=&quot;ic ${c}&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;${P[n]}&lt;/svg&gt;`;
+const eur=n=&gt;{const v=Math.round(n*100)/100;return &#x27;€&#x27;+(v%1===0?v:v.toFixed(2));};
+const stars=n=&gt;&#x27;&lt;span class=&quot;stars&quot;&gt;&#x27;+Array.from({length:5},(_,i)=&gt;i&lt;n?I(&#x27;star&#x27;,&#x27;s&#x27;):&#x27;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/span&gt;&#x27;;
+
+const PAL={
+  a:{s1:&#x27;#F3C9A3&#x27;,s2:&#x27;#F7E7D2&#x27;,sun:&#x27;#E9A66F&#x27;,roof:&#x27;#B4572F&#x27;,win:&#x27;#2F4A3D&#x27;,door:&#x27;#1F4D3A&#x27;,walls:[&#x27;#F2E3C6&#x27;,&#x27;#E7B98F&#x27;,&#x27;#FFF6E6&#x27;,&#x27;#CFE0D2&#x27;,&#x27;#EFD2A4&#x27;]},
+  b:{s1:&#x27;#BFD8CF&#x27;,s2:&#x27;#EEF3E8&#x27;,sun:&#x27;#F4D58D&#x27;,roof:&#x27;#A9542F&#x27;,win:&#x27;#3A3A33&#x27;,door:&#x27;#7B3E23&#x27;,walls:[&#x27;#F6E8CF&#x27;,&#x27;#DDE9DB&#x27;,&#x27;#F2C7A6&#x27;,&#x27;#FFF8EC&#x27;]},
+  c:{s1:&#x27;#E9B8A3&#x27;,s2:&#x27;#F6DFC9&#x27;,sun:&#x27;#FFF1D6&#x27;,roof:&#x27;#8C3F22&#x27;,win:&#x27;#1F4D3A&#x27;,door:&#x27;#1F4D3A&#x27;,walls:[&#x27;#3F6E59&#x27;,&#x27;#F5E6CC&#x27;,&#x27;#E4A47F&#x27;,&#x27;#F9F0E1&#x27;]},
+  d:{s1:&#x27;#9FB9C8&#x27;,s2:&#x27;#E8D9C5&#x27;,sun:&#x27;#F6B880&#x27;,roof:&#x27;#6B3A26&#x27;,win:&#x27;#F7D9A8&#x27;,door:&#x27;#22332B&#x27;,walls:[&#x27;#D9C3A5&#x27;,&#x27;#B7CBBE&#x27;,&#x27;#EFD9BC&#x27;,&#x27;#C9876A&#x27;]}
+};
+function art(id,p){
+  const H=[62,80,55,86,68,74,58,82];let h=&#x27;&#x27;;
+  for(let i=0;i&lt;8;i++){const x=i*41-6,w=40,ht=H[(i+id)%8],y=160-ht,wall=p.walls[(i+id)%p.walls.length];
+    h+=`&lt;rect x=&quot;${x}&quot; y=&quot;${y}&quot; width=&quot;${w}&quot; height=&quot;${ht}&quot; fill=&quot;${wall}&quot;/&gt;&lt;path d=&quot;M${x-2} ${y}L${x+w/2} ${y-13}L${x+w+2} ${y}Z&quot; fill=&quot;${p.roof}&quot;/&gt;&lt;rect x=&quot;${x+8}&quot; y=&quot;${y+14}&quot; width=&quot;8&quot; height=&quot;11&quot; rx=&quot;1.5&quot; fill=&quot;${p.win}&quot;/&gt;&lt;rect x=&quot;${x+24}&quot; y=&quot;${y+14}&quot; width=&quot;8&quot; height=&quot;11&quot; rx=&quot;1.5&quot; fill=&quot;${p.win}&quot;/&gt;&lt;rect x=&quot;${x+15}&quot; y=&quot;${y+ht-20}&quot; width=&quot;10&quot; height=&quot;20&quot; rx=&quot;5&quot; fill=&quot;${p.door}&quot;/&gt;`;}
+  return `&lt;svg class=&quot;art&quot; viewBox=&quot;0 0 320 160&quot; preserveAspectRatio=&quot;xMidYMid slice&quot; aria-hidden=&quot;true&quot;&gt;&lt;defs&gt;&lt;linearGradient id=&quot;sky${id}${p.s1.slice(1)}&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;&lt;stop offset=&quot;0&quot; stop-color=&quot;${p.s1}&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;${p.s2}&quot;/&gt;&lt;/linearGradient&gt;&lt;/defs&gt;&lt;rect width=&quot;320&quot; height=&quot;160&quot; fill=&quot;url(#sky${id}${p.s1.slice(1)})&quot;/&gt;&lt;circle cx=&quot;262&quot; cy=&quot;42&quot; r=&quot;20&quot; fill=&quot;${p.sun}&quot;/&gt;${h}&lt;/svg&gt;`;
+}
+function qr(seed,size=25){
+  let s=7;for(const c of seed)s=(s*31+c.charCodeAt(0))&gt;&gt;&gt;0;s=s||1;
+  const rnd=()=&gt;{s^=s&lt;&lt;13;s&gt;&gt;&gt;=0;s^=s&gt;&gt;&gt;17;s^=s&lt;&lt;5;s&gt;&gt;&gt;=0;return s/4294967296;};
+  const inF=(x,y)=&gt;(x&lt;8&amp;&amp;y&lt;8)||(x&gt;=size-8&amp;&amp;y&lt;8)||(x&lt;8&amp;&amp;y&gt;=size-8);
+  let r=&#x27;&#x27;;for(let y=0;y&lt;size;y++)for(let x=0;x&lt;size;x++)if(!inF(x,y)&amp;&amp;rnd()&gt;.5)r+=`&lt;rect x=&quot;${x}&quot; y=&quot;${y}&quot; width=&quot;1&quot; height=&quot;1&quot;/&gt;`;
+  const f=(x,y)=&gt;`&lt;rect x=&quot;${x}&quot; y=&quot;${y}&quot; width=&quot;7&quot; height=&quot;7&quot; fill=&quot;#111&quot;/&gt;&lt;rect x=&quot;${x+1}&quot; y=&quot;${y+1}&quot; width=&quot;5&quot; height=&quot;5&quot; fill=&quot;#fff&quot;/&gt;&lt;rect x=&quot;${x+2}&quot; y=&quot;${y+2}&quot; width=&quot;3&quot; height=&quot;3&quot; fill=&quot;#111&quot;/&gt;`;
+  return `&lt;svg class=&quot;qr&quot; viewBox=&quot;-1 -1 ${size+2} ${size+2}&quot; shape-rendering=&quot;crispEdges&quot; role=&quot;img&quot; aria-label=&quot;QR code&quot;&gt;&lt;rect x=&quot;-1&quot; y=&quot;-1&quot; width=&quot;${size+2}&quot; height=&quot;${size+2}&quot; fill=&quot;#fff&quot;/&gt;&lt;g fill=&quot;#111&quot;&gt;${r}&lt;/g&gt;${f(0,0)}${f(size-7,0)}${f(0,size-7)}&lt;/svg&gt;`;
+}
+
+const AREAS=[&#x27;All&#x27;,&#x27;Alfama&#x27;,&#x27;Mouraria&#x27;,&#x27;Graça&#x27;,&#x27;Cais do Sodré&#x27;];
+const THEMES=[&#x27;History&#x27;,&#x27;Traditions&#x27;,&#x27;Old trades&#x27;,&#x27;Everyday life&#x27;,&#x27;Music&#x27;];
+const LANGS=[&#x27;English&#x27;,&#x27;French&#x27;,&#x27;German&#x27;,&#x27;Spanish&#x27;,&#x27;Italian&#x27;,&#x27;Portuguese&#x27;];
+const TR=[[&#x27;Quando eu tinha nove anos, esta rua tinha três padarias e nenhum carro.&#x27;,&#x27;When I was nine, this street had three bakeries and no cars.&#x27;],[&#x27;A minha mãe lavava a roupa no chafariz da esquina, todas as quintas-feiras.&#x27;,&#x27;My mother washed our clothes at the fountain on the corner, every Thursday.&#x27;],[&#x27;Conhecíamos cada vizinho pelo som dos passos na escada.&#x27;,&#x27;We knew every neighbour by the sound of their steps on the stairs.&#x27;],[&#x27;Hoje conto estas histórias para que a rua se lembre de si mesma.&#x27;,&#x27;Now I tell these stories so the street remembers itself.&#x27;]];
+const TY=[{l:&#x27;Thank you&#x27;,en:&#x27;Thank you for sharing your memories with us. We will remember the streets you described.&#x27;,pt:&#x27;Obrigada por partilhar as suas memórias connosco. Vamos lembrar-nos das ruas que nos descreveu.&#x27;},{l:&#x27;Best part of the trip&#x27;,en:&#x27;Your stories were the best part of our trip. We hope to come back soon.&#x27;,pt:&#x27;As suas histórias foram o melhor da nossa viagem. Esperamos voltar em breve.&#x27;},{l:&#x27;Keep telling&#x27;,en:&#x27;Thank you for your time and your smile. Please keep telling your stories.&#x27;,pt:&#x27;Obrigada pelo seu tempo e pelo seu sorriso. Continue a contar as suas histórias.&#x27;}];
+const PRO_RATE=20;const proBase=e=&gt;e.hrs*PRO_RATE;const pro=e=&gt;proBase(e)*((S.premium||S.premAdd)?.75:1);
+const DSEATS={stories:[2,0,4],harbour:[4,0,3],festivals:[3,4,0],changing:[0,2,4],revolution:[3,4,0],estado:[4,1,2],emigration:[2,4,4]};
+const TELLERS=[[&#x27;Lurdes&#x27;,81,&#x27;#B4572F&#x27;],[&#x27;Joaquim&#x27;,79,&#x27;#7B3E23&#x27;],[&#x27;Fernanda&#x27;,84,&#x27;#3F6E59&#x27;],[&#x27;Armando&#x27;,77,&#x27;#1F4D3A&#x27;],[&#x27;Amélia&#x27;,88,&#x27;#22332B&#x27;],[&#x27;Manuel&#x27;,86,&#x27;#B4572F&#x27;],[&#x27;Conceição&#x27;,89,&#x27;#3F6E59&#x27;],[&#x27;António&#x27;,82,&#x27;#1F4D3A&#x27;]];
+function dates(){return [&#x27;Mon 30 Nov&#x27;,&#x27;Sat 5 Dec&#x27;,&#x27;Sat 12 Dec&#x27;];}
+const rname=e=&gt;e.senior.n.split(&#x27;,&#x27;)[0];
+function trust(){const rs=[...S.reviews.received,...S.reviews.partner];const avg=rs.reduce((a,r)=&gt;a+r.st,0)/rs.length;return {avg:Math.round(avg*10)/10,n:rs.length,label:avg&gt;=4.5?&#x27;Respectful guest&#x27;:avg&gt;=3.5?&#x27;Good guest&#x27;:&#x27;Needs attention&#x27;};}
+function trustLabel(){const t=trust();return `${t.label}, ${t.avg} from ${t.n} reviews`;}
+const MEETUPS=[{id:&#x27;m1&#x27;,t:&#x27;Coffee morning at the senior centre&#x27;,when:&#x27;Wednesdays, 10:00&#x27;,where:&#x27;Alfama&#x27;,d:&#x27;Residents, hosts and travellers share coffee and old photos.&#x27;},{id:&#x27;m2&#x27;,t:&#x27;Language exchange with residents&#x27;,when:&#x27;Thursdays, 18:00&#x27;,where:&#x27;University campus, Lisbon&#x27;,d:&#x27;Students practise languages with older residents and visitors.&#x27;},{id:&#x27;m3&#x27;,t:&#x27;Welcome evening for new hosts and volunteers&#x27;,when:&#x27;First Monday of the month, 19:00&#x27;,where:&#x27;Mouraria&#x27;,d:&#x27;Meet the team, start your training and ask questions.&#x27;}];
+const EXPS=[
+ {id:&#x27;stories&#x27;,flag:true,pal:PAL.a,pi:0,themes:[&#x27;History&#x27;,&#x27;Everyday life&#x27;],title:&#x27;A Morning of Stories in Alfama&#x27;,area:&#x27;Alfama&#x27;,price:35,dur:&#x27;2.5 hrs&#x27;,hrs:2.5,
+  blurb:&#x27;Walk the stairways and courtyards with a young local, then sit down with a long-time resident who has lived in Alfama for over seventy years.&#x27;,
+  host:{n:&#x27;Inês&#x27;,d:&#x27;Architecture student, born on this street&#x27;,c:&#x27;#1F4D3A&#x27;,langs:[&#x27;English&#x27;,&#x27;French&#x27;]},
+  senior:{n:&#x27;Lurdes, 81&#x27;,d:&#x27;Former seamstress. Has told stories at the senior centre since 2019.&#x27;,c:&#x27;#B4572F&#x27;,media:true},
+  partner:&#x27;Centro Sénior Memórias de Alfama&#x27;,
+  plan:[[&#x27;09:30&#x27;,&#x27;Meet Inês at a bakery on Largo do Chafariz de Dentro&#x27;],[&#x27;09:45&#x27;,&#x27;Walk Alfama’s stairways, fountains and hidden courtyards&#x27;],[&#x27;10:30&#x27;,&#x27;Storytelling with Lurdes at the senior centre, supervised by the care partner&#x27;],[&#x27;11:30&#x27;,&#x27;Coffee, questions and a hand-written memory card&#x27;],[&#x27;12:00&#x27;,&#x27;Say goodbye at the Santa Luzia viewpoint&#x27;]]},
+ {id:&#x27;harbour&#x27;,pal:PAL.d,pi:6,themes:[&#x27;Old trades&#x27;,&#x27;History&#x27;],title:&#x27;Old Trades of the Lisbon Docks&#x27;,area:&#x27;Cais do Sodré&#x27;,price:30,dur:&#x27;2.5 hrs&#x27;,hrs:2.5,
+  blurb:&#x27;Walk the old Cais do Sodré docks with Tiago, then hear Joaquim describe forty years of night shifts repairing the Tagus ferries.&#x27;,
+  host:{n:&#x27;Tiago&#x27;,d:&#x27;Tourism student, born by the river&#x27;,c:&#x27;#22332B&#x27;,langs:[&#x27;English&#x27;,&#x27;Spanish&#x27;]},
+  senior:{n:&#x27;Joaquim, 79&#x27;,d:&#x27;Retired ferry mechanic. Knows every boat that crossed the river.&#x27;,c:&#x27;#7B3E23&#x27;,media:true},partner:&#x27;Clube Sénior do Cais&#x27;,
+  plan:[[&#x27;09:30&#x27;,&#x27;Meet Tiago at the Cais do Sodré ferry terminal&#x27;],[&#x27;09:45&#x27;,&#x27;Walk the old docks and riverside warehouses&#x27;],[&#x27;10:30&#x27;,&#x27;Stories with Joaquim at the seniors club&#x27;],[&#x27;11:30&#x27;,&#x27;Tea and questions&#x27;],[&#x27;12:00&#x27;,&#x27;Goodbye at the pier&#x27;]]},
+ {id:&#x27;festivals&#x27;,pal:PAL.c,pi:4,themes:[&#x27;Traditions&#x27;,&#x27;Music&#x27;],title:&#x27;Santo António Festivals in Graça&#x27;,area:&#x27;Graça&#x27;,price:35,dur:&#x27;2.5 hrs&#x27;,hrs:2.5,
+  blurb:&#x27;Fernanda organised Graça’s June festivals for forty years. Hear the songs, the street rivalries and how the paper decorations were made.&#x27;,
+  host:{n:&#x27;Marta&#x27;,d:&#x27;Young professional, born in Graça&#x27;,c:&#x27;#3F6E59&#x27;,langs:[&#x27;English&#x27;,&#x27;German&#x27;]},
+  senior:{n:&#x27;Fernanda, 84&#x27;,d:&#x27;Festival organiser for four decades. Still sings the old songs.&#x27;,c:&#x27;#B4572F&#x27;,media:false},partner:&#x27;Associação Lanternas da Graça&#x27;,
+  plan:[[&#x27;15:00&#x27;,&#x27;Meet Marta at the Graça viewpoint&#x27;],[&#x27;15:15&#x27;,&#x27;Walk the streets decorated each June&#x27;],[&#x27;16:00&#x27;,&#x27;Songs and stories with Fernanda&#x27;],[&#x27;17:00&#x27;,&#x27;Make a paper carnation for a manjerico pot&#x27;],[&#x27;17:30&#x27;,&#x27;Goodbye&#x27;]]},
+ {id:&#x27;changing&#x27;,pal:PAL.b,pi:2,themes:[&#x27;History&#x27;,&#x27;Everyday life&#x27;],title:&#x27;How Mouraria Changed&#x27;,area:&#x27;Mouraria&#x27;,price:28,dur:&#x27;2 hrs&#x27;,hrs:2,
+  blurb:&#x27;Armando ran the neighbourhood cinema until it closed. He shows you the Mouraria of his youth, street by street, from fado houses to corner shops.&#x27;,
+  host:{n:&#x27;Rui&#x27;,d:&#x27;History student and market regular&#x27;,c:&#x27;#7B3E23&#x27;,langs:[&#x27;English&#x27;,&#x27;Italian&#x27;]},
+  senior:{n:&#x27;Armando, 77&#x27;,d:&#x27;Former cinema projectionist and market regular.&#x27;,c:&#x27;#1F4D3A&#x27;,media:true},partner:&#x27;Centro de Dia Vozes da Mouraria&#x27;,
+  plan:[[&#x27;10:00&#x27;,&#x27;Meet Rui at Largo do Intendente&#x27;],[&#x27;10:15&#x27;,&#x27;Walk past the old cinema, fado houses and shops&#x27;],[&#x27;10:45&#x27;,&#x27;Stories with Armando at the day centre&#x27;],[&#x27;11:45&#x27;,&#x27;Coffee and goodbye&#x27;]]},
+ {id:&#x27;revolution&#x27;,pal:PAL.c,pi:1,themes:[&#x27;History&#x27;],title:&#x27;The Day of the Carnations, 25 April 1974&#x27;,area:&#x27;Graça&#x27;,price:35,dur:&#x27;2.5 hrs&#x27;,hrs:2.5,
+  blurb:&#x27;Manuel was on the early tram shift when soldiers filled the streets. Hear how the revolution felt from the driver’s seat, and how Graça celebrated afterwards.&#x27;,
+  host:{n:&#x27;Sara&#x27;,d:&#x27;History student, born in Graça&#x27;,c:&#x27;#6B3A26&#x27;,langs:[&#x27;English&#x27;,&#x27;German&#x27;]},
+  senior:{n:&#x27;Manuel, 86&#x27;,d:&#x27;Retired tram driver. Drove the same line for thirty years.&#x27;,c:&#x27;#B4572F&#x27;,media:true},partner:&#x27;Associação Lanternas da Graça&#x27;,
+  plan:[[&#x27;10:00&#x27;,&#x27;Meet Sara at Largo da Graça&#x27;],[&#x27;10:15&#x27;,&#x27;Walk the streets where neighbours gathered in April 1974&#x27;],[&#x27;10:45&#x27;,&#x27;Stories with Manuel at the association&#x27;],[&#x27;11:45&#x27;,&#x27;Coffee and a red carnation to take home&#x27;],[&#x27;12:15&#x27;,&#x27;Goodbye&#x27;]]},
+ {id:&#x27;estado&#x27;,pal:PAL.b,pi:5,themes:[&#x27;History&#x27;,&#x27;Everyday life&#x27;],title:&#x27;Growing Up Under the Estado Novo&#x27;,area:&#x27;Alfama&#x27;,price:30,dur:&#x27;2 hrs&#x27;,hrs:2,
+  blurb:&#x27;Conceição taught in a primary school before 1974. She remembers the strict lessons, the censored newspapers and the small freedoms neighbours found anyway.&#x27;,
+  host:{n:&#x27;João&#x27;,d:&#x27;Sociology student and Alfama resident&#x27;,c:&#x27;#1F4D3A&#x27;,langs:[&#x27;English&#x27;,&#x27;Spanish&#x27;]},
+  senior:{n:&#x27;Conceição, 89&#x27;,d:&#x27;Former primary school teacher.&#x27;,c:&#x27;#3F6E59&#x27;,media:false},partner:&#x27;Centro Sénior Memórias de Alfama&#x27;,
+  plan:[[&#x27;15:00&#x27;,&#x27;Meet João outside the old school building&#x27;],[&#x27;15:15&#x27;,&#x27;Walk past the former shops and print workshops&#x27;],[&#x27;15:45&#x27;,&#x27;Stories with Conceição at the senior centre&#x27;],[&#x27;16:45&#x27;,&#x27;Tea and questions&#x27;],[&#x27;17:00&#x27;,&#x27;Goodbye&#x27;]]},
+ {id:&#x27;emigration&#x27;,pal:PAL.d,pi:3,themes:[&#x27;History&#x27;,&#x27;Everyday life&#x27;],title:&#x27;Leaving and Coming Back&#x27;,area:&#x27;Cais do Sodré&#x27;,price:35,dur:&#x27;2.5 hrs&#x27;,hrs:2.5,
+  blurb:&#x27;António left for France in 1964 with one suitcase and came back twenty years later. Walk the river where families said goodbye, then hear what it meant to leave and to return.&#x27;,
+  host:{n:&#x27;Beatriz&#x27;,d:&#x27;Tourism student, daughter of returned emigrants&#x27;,c:&#x27;#7B3E23&#x27;,langs:[&#x27;English&#x27;,&#x27;French&#x27;]},
+  senior:{n:&#x27;António, 82&#x27;,d:&#x27;Worked in Paris for twenty years before coming home.&#x27;,c:&#x27;#1F4D3A&#x27;,media:true},partner:&#x27;Clube Sénior do Cais&#x27;,
+  plan:[[&#x27;09:30&#x27;,&#x27;Meet Beatriz by the river at Cais do Sodré&#x27;],[&#x27;09:45&#x27;,&#x27;Walk to the old departure quays&#x27;],[&#x27;10:30&#x27;,&#x27;Stories with António at the seniors club&#x27;],[&#x27;11:30&#x27;,&#x27;Coffee and his letters from Paris&#x27;],[&#x27;12:00&#x27;,&#x27;Goodbye&#x27;]]}
+];
+const CATS=[&#x27;All&#x27;,&#x27;Boutique Hotels&#x27;,&#x27;Museums &amp; Heritage&#x27;,&#x27;Ferries &amp; Transit&#x27;,&#x27;Local Cafés &amp; Restaurants&#x27;,&#x27;Bars &amp; Fado Houses&#x27;,&#x27;Pick-Up / Drop-Off&#x27;];
+const PARTNERS=[
+ {id:&#x27;h1&#x27;,cat:&#x27;Boutique Hotels&#x27;,ic:&#x27;bed&#x27;,n:&#x27;Casa do Pátio Guesthouse&#x27;,s:&#x27;Eight rooms around a tiled courtyard in Alfama&#x27;,price:&#x27;from €96 a night&#x27;,disc:&#x27;10% member discount&#x27;,a:&#x27;book&#x27;},
+ {id:&#x27;h2&#x27;,cat:&#x27;Boutique Hotels&#x27;,ic:&#x27;bed&#x27;,n:&#x27;Hostel Jardim do Tejo&#x27;,s:&#x27;Dorms and private rooms in Cais do Sodré&#x27;,price:&#x27;from €28 a night&#x27;,disc:&#x27;12% member discount&#x27;,a:&#x27;book&#x27;},
+ {id:&#x27;m1&#x27;,cat:&#x27;Museums &amp; Heritage&#x27;,ic:&#x27;landmark&#x27;,n:&#x27;Museu das Memórias de Lisboa&#x27;,s:&#x27;Skip-the-line timed entry, Baixa&#x27;,price:&#x27;€12&#x27;,disc:&#x27;15% member discount&#x27;,a:&#x27;book&#x27;},
+ {id:&#x27;m2&#x27;,cat:&#x27;Museums &amp; Heritage&#x27;,ic:&#x27;landmark&#x27;,n:&#x27;Castle Walls and Viewpoint&#x27;,s:&#x27;Skip-the-line ticket, above Alfama&#x27;,price:&#x27;€15&#x27;,disc:&#x27;10% member discount&#x27;,a:&#x27;book&#x27;},
+ {id:&#x27;f1&#x27;,cat:&#x27;Ferries &amp; Transit&#x27;,ic:&#x27;ship&#x27;,n:&#x27;Tagus Ferry Day Pass&#x27;,s:&#x27;Unlimited crossings to the south bank for 24 hours&#x27;,price:&#x27;€8&#x27;,disc:&#x27;5% member discount&#x27;,a:&#x27;book&#x27;},
+ {id:&#x27;f2&#x27;,cat:&#x27;Ferries &amp; Transit&#x27;,ic:&#x27;ticket&#x27;,n:&#x27;Lisbon 24h Transit Card&#x27;,s:&#x27;Trams, buses and funiculars for 24 hours&#x27;,price:&#x27;€7&#x27;,disc:&#x27;5% member discount&#x27;,a:&#x27;book&#x27;},
+ {id:&#x27;c1&#x27;,cat:&#x27;Local Cafés &amp; Restaurants&#x27;,ic:&#x27;coffee&#x27;,n:&#x27;Café da Esquina&#x27;,s:&#x27;Mouraria coffee counter since 1962&#x27;,disc:&#x27;Free pastel de nata with any coffee&#x27;,a:&#x27;qr&#x27;},
+ {id:&#x27;c2&#x27;,cat:&#x27;Local Cafés &amp; Restaurants&#x27;,ic:&#x27;coffee&#x27;,n:&#x27;Tasca do Largo&#x27;,s:&#x27;Family-run lunch house in Graça&#x27;,disc:&#x27;10% off the lunch menu&#x27;,a:&#x27;qr&#x27;},
+ {id:&#x27;b1&#x27;,cat:&#x27;Bars &amp; Fado Houses&#x27;,ic:&#x27;music&#x27;,n:&#x27;Casa de Fado da Viela&#x27;,s:&#x27;Traditional fado nights in a small Alfama dining room&#x27;,price:&#x27;dinner and fado from €35&#x27;,disc:&#x27;10% member discount&#x27;,a:&#x27;book&#x27;},
+ {id:&#x27;b2&#x27;,cat:&#x27;Bars &amp; Fado Houses&#x27;,ic:&#x27;music&#x27;,n:&#x27;Taberna do Fado Vadio&#x27;,s:&#x27;Amateur fado in Mouraria, where neighbours take turns singing&#x27;,disc:&#x27;Free glass of ginjinha&#x27;,a:&#x27;qr&#x27;},
+ {id:&#x27;b3&#x27;,cat:&#x27;Bars &amp; Fado Houses&#x27;,ic:&#x27;music&#x27;,n:&#x27;Bar do Miradouro&#x27;,s:&#x27;Evening drinks with a view over Graça&#x27;,disc:&#x27;10% off your first round&#x27;,a:&#x27;qr&#x27;},
+ {id:&#x27;t1&#x27;,cat:&#x27;Pick-Up / Drop-Off&#x27;,ic:&#x27;car&#x27;,n:&#x27;Lisbon Airport Pick-Up&#x27;,s:&#x27;Licensed local driver, meet and greet&#x27;,price:&#x27;from €25&#x27;,disc:&#x27;10% member discount&#x27;,a:&#x27;book&#x27;},
+ {id:&#x27;t2&#x27;,cat:&#x27;Pick-Up / Drop-Off&#x27;,ic:&#x27;car&#x27;,n:&#x27;Santa Apólonia Station Drop-Off&#x27;,s:&#x27;Door to platform, luggage help&#x27;,price:&#x27;from €15&#x27;,disc:&#x27;10% member discount&#x27;,a:&#x27;book&#x27;}
+];
+const STORIES=[
+ {id:&#x27;s8&#x27;,t:&#x27;Carnations in the rifles&#x27;,who:&#x27;Manuel, 86&#x27;,area:&#x27;Graça&#x27;,type:&#x27;Video&#x27;,len:&#x27;4 min&#x27;,isNew:true},
+ {id:&#x27;s9&#x27;,t:&#x27;Letters from Paris&#x27;,who:&#x27;António, 82&#x27;,area:&#x27;Cais do Sodré&#x27;,type:&#x27;Audio&#x27;,len:&#x27;8 min&#x27;},
+ {id:&#x27;s10&#x27;,t:&#x27;What we couldn’t say in class&#x27;,who:&#x27;Conceição, 89&#x27;,area:&#x27;Alfama&#x27;,type:&#x27;Audio&#x27;,len:&#x27;6 min&#x27;},
+ {id:&#x27;s7&#x27;,t:&#x27;The day the tram came back&#x27;,who:&#x27;Armando, 77&#x27;,area:&#x27;Mouraria&#x27;,type:&#x27;Audio&#x27;,len:&#x27;5 min&#x27;,isNew:true},
+ {id:&#x27;s1&#x27;,t:&#x27;Three bakeries and no cars&#x27;,who:&#x27;Lurdes, 81&#x27;,area:&#x27;Alfama&#x27;,type:&#x27;Audio&#x27;,len:&#x27;6 min&#x27;,free:true},
+ {id:&#x27;s2&#x27;,t:&#x27;Thursdays at the fountain&#x27;,who:&#x27;Lurdes, 81&#x27;,area:&#x27;Alfama&#x27;,type:&#x27;Video&#x27;,len:&#x27;2 min&#x27;},
+ {id:&#x27;s3&#x27;,t:&#x27;The cinema that became a gym&#x27;,who:&#x27;Armando, 77&#x27;,area:&#x27;Mouraria&#x27;,type:&#x27;Audio&#x27;,len:&#x27;9 min&#x27;},
+ {id:&#x27;s4&#x27;,t:&#x27;Sardines and songs in June&#x27;,who:&#x27;Fernanda, 84&#x27;,area:&#x27;Graça&#x27;,type:&#x27;Video&#x27;,len:&#x27;3 min&#x27;},
+ {id:&#x27;s5&#x27;,t:&#x27;Night shifts on the river ferries&#x27;,who:&#x27;Joaquim, 79&#x27;,area:&#x27;Cais do Sodré&#x27;,type:&#x27;Audio&#x27;,len:&#x27;11 min&#x27;},
+ {id:&#x27;s6&#x27;,t:&#x27;Learning to read at sixty&#x27;,who:&#x27;Amélia, 88&#x27;,area:&#x27;Alfama&#x27;,type:&#x27;Audio&#x27;,len:&#x27;7 min&#x27;}
+];
+const CAPS=[&#x27;When I was nine, this street had three bakeries and no cars.&#x27;,&#x27;My mother washed our clothes at the fountain on the corner, every Thursday.&#x27;,&#x27;We knew every neighbour by the sound of their steps on the stairs.&#x27;,&#x27;The festival lanterns? My father hung them from that very balcony.&#x27;,&#x27;Now I tell these stories so the street remembers itself.&#x27;];
+
+const S={view:&#x27;explore&#x27;,area:&#x27;All&#x27;,q:&#x27;&#x27;,themes:[],lang:&#x27;English&#x27;,matched:false,tr:&#x27;host&#x27;,role:&#x27;tourist&#x27;,rsvp:{},follow:{},notify:true,wait:{},residents:{Lurdes:{part:true,media:true,pub:true},Joaquim:{part:true,media:true,pub:true},Fernanda:{part:true,media:false,pub:true},Armando:{part:true,media:true,pub:true},&#x27;Amélia&#x27;:{part:true,media:false,pub:true},Manuel:{part:true,media:true,pub:true},&#x27;Conceição&#x27;:{part:true,media:false,pub:true},&#x27;António&#x27;:{part:true,media:true,pub:true}},thanks:null,joined:null,join:{role:&#x27;&#x27;,mods:{}},kyc:{id:false,selfie:false,code:false},
+  guests:2,memory:true,premAdd:false,premium:false,plan:&#x27;month&#x27;,credit:0,codes:{&#x27;STORY35&#x27;:35},used:{},
+  bookings:[],vault:&#x27;none&#x27;,cat:&#x27;All&#x27;,cBooked:{},sheet:null,gift:{amt:50,tab:&#x27;buy&#x27;,made:null},
+  impact:{hours:1284,stories:212,sessions:327},rv:&#x27;given&#x27;,
+  reviews:{given:[{who:&#x27;Inês, host&#x27;,st:5,t:&#x27;Felt like walking with a friend who knows every doorway.&#x27;}],
+    received:[{who:&#x27;Inês, host&#x27;,st:5,t:&#x27;Curious, respectful and on time. Welcome back any day.&#x27;}],
+    partner:[{who:&#x27;Centro Sénior Memórias de Alfama&#x27;,st:5,t:&#x27;The group listened with care and followed the no-filming rule.&#x27;}]},
+  pendingReview:null,chat:[{m:&#x27;them&#x27;,t:&#x27;Hi Emma, I’m Inês. Ask me anything before your session.&#x27;}]};
+const PL={};
+let timer=null,playing=null,tTimer=null;
+
+function verified(){return S.kyc.id===true&amp;&amp;S.kyc.selfie===true&amp;&amp;S.kyc.code;}
+
+/* ---------- top &amp; nav ---------- */
+function chrome(){
+  document.getElementById(&#x27;govBadge&#x27;).innerHTML=I(&#x27;shield&#x27;,&#x27;s&#x27;)+&#x27;Government-Verified&#x27;;
+  document.querySelector(&#x27;.sos&#x27;).innerHTML=I(&#x27;phone&#x27;,&#x27;s&#x27;)+&#x27;24/7 Help&#x27;;
+  const tabs=[[&#x27;explore&#x27;,&#x27;compass&#x27;,&#x27;Explore&#x27;],[&#x27;concierge&#x27;,&#x27;bell&#x27;,&#x27;Concierge&#x27;],[&#x27;pass&#x27;,&#x27;qr&#x27;,&#x27;My Pass&#x27;],[&#x27;stories&#x27;,&#x27;head&#x27;,&#x27;Stories&#x27;],[&#x27;profile&#x27;,&#x27;user&#x27;,&#x27;Profile&#x27;]];
+  document.getElementById(&#x27;tabbar&#x27;).innerHTML=tabs.map(([k,ic,l])=&gt;`&lt;button class=&quot;tab ${S.view===k?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;tab&quot; data-v=&quot;${k}&quot; aria-current=&quot;${S.view===k?&#x27;page&#x27;:&#x27;false&#x27;}&quot;&gt;${I(ic)}${l}${k===&#x27;pass&#x27;&amp;&amp;S.bookings.length&amp;&amp;S.view!==&#x27;pass&#x27;?&#x27;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;&#x27;:&#x27;&#x27;}&lt;/button&gt;`).join(&#x27;&#x27;);
+}
+function render(){
+  chrome();
+  const v={explore:vExplore,concierge:vConcierge,pass:vPass,stories:vStories,profile:vProfile}[S.view]();
+  const sc=document.getElementById(&#x27;screen&#x27;);sc.innerHTML=v;
+}
+
+/* ---------- Explore ---------- */
+function vExplore(){
+  return `&lt;div class=&quot;pad&quot; style=&quot;padding-bottom:0&quot;&gt;
+    &lt;div class=&quot;hello&quot;&gt;&lt;p class=&quot;who&quot;&gt;Good afternoon, Emma&lt;/p&gt;&lt;h1 class=&quot;h1&quot;&gt;Hear Lisbon from the people who lived it.&lt;/h1&gt;&lt;button class=&quot;cityb&quot; data-a=&quot;city&quot;&gt;${I(&#x27;pin&#x27;,&#x27;s&#x27;)}Lisboa, Portugal${I(&#x27;chev&#x27;,&#x27;s&#x27;)}&lt;/button&gt;&lt;/div&gt;
+    &lt;label class=&quot;search&quot;&gt;${I(&#x27;search&#x27;)}&lt;input id=&quot;q&quot; type=&quot;search&quot; placeholder=&quot;Search stories, themes or neighbourhoods&quot; value=&quot;${S.q}&quot; aria-label=&quot;Search&quot;&gt;&lt;/label&gt;
+    &lt;div class=&quot;chips&quot; role=&quot;group&quot; aria-label=&quot;Neighbourhood&quot;&gt;${AREAS.map(a=&gt;`&lt;button class=&quot;chip ${S.area===a?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;area&quot; data-v=&quot;${a}&quot;&gt;${a}&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
+  &lt;/div&gt;${S.matched?`&lt;div class=&quot;matchbar&quot;&gt;&lt;span&gt;${I(&#x27;heart&#x27;,&#x27;s&#x27;)}Matched to ${S.themes.join(&#x27;, &#x27;)||&#x27;all themes&#x27;}, in ${S.lang}&lt;/span&gt;&lt;button data-a=&quot;match&quot;&gt;Edit&lt;/button&gt;&lt;/div&gt;`:`&lt;button class=&quot;card matchcard&quot; data-a=&quot;match&quot;&gt;&lt;div class=&quot;sicon&quot;&gt;${I(&#x27;heart&#x27;)}&lt;/div&gt;&lt;div class=&quot;grow&quot;&gt;&lt;b&gt;Get matched with storytellers&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;Pick the themes you love and your language.&lt;/p&gt;&lt;/div&gt;${I(&#x27;chev&#x27;)}&lt;/button&gt;`}&lt;div id=&quot;results&quot; style=&quot;margin-top:12px&quot;&gt;${results()}&lt;/div&gt;`;
+}
+function results(){
+  const q=S.q.trim().toLowerCase();
+  const score=e=&gt;S.matched?e.themes.filter(t=&gt;S.themes.includes(t)).length+(e.host.langs.includes(S.lang)||S.lang===&#x27;Portuguese&#x27;?1:0):0;
+  const ml=e=&gt;{const m=S.matched?e.themes.filter(t=&gt;S.themes.includes(t)):[];return m.length?&#x27;&lt;span class=&quot;mt g&quot;&gt;&#x27;+I(&#x27;heart&#x27;,&#x27;s&#x27;)+&#x27;Matches &#x27;+m.join(&#x27;, &#x27;)+&#x27;&lt;/span&gt;&#x27;:&#x27;&#x27;;};
+  const list=EXPS.filter(e=&gt;(S.area===&#x27;All&#x27;||e.area===S.area)&amp;&amp;(!q||(e.title+e.area+e.host.n+e.senior.n+e.blurb+e.themes.join(&#x27; &#x27;)).toLowerCase().includes(q)));
+  if(!list.length)return `&lt;div class=&quot;empty&quot;&gt;&lt;h3 class=&quot;h3&quot;&gt;No experiences match&lt;/h3&gt;&lt;p class=&quot;muted&quot; style=&quot;margin:6px 0 12px&quot;&gt;Try another neighbourhood or clear your search.&lt;/p&gt;&lt;button class=&quot;btn sm ghost&quot; data-a=&quot;clearFilters&quot;&gt;Clear filters&lt;/button&gt;&lt;/div&gt;`;
+  const f=list.find(e=&gt;e.flag),rest=list.filter(e=&gt;!e.flag).sort((a,b)=&gt;score(b)-score(a));
+  let h=&#x27;&#x27;;
+  if(f)h+=`&lt;button class=&quot;feature&quot; data-a=&quot;detail&quot; data-v=&quot;${f.id}&quot;&gt;${art(f.pi,f.pal)}&lt;div class=&quot;body&quot;&gt;&lt;div class=&quot;stamp&quot;&gt;Care partner&lt;br&gt;supervised&lt;/div&gt;
+    &lt;span class=&quot;flag&quot;&gt;Flagship experience&lt;/span&gt;&lt;h2 class=&quot;h2&quot; style=&quot;padding-right:70px&quot;&gt;${f.title}&lt;/h2&gt;
+    &lt;p class=&quot;muted small&quot; style=&quot;margin-top:6px&quot;&gt;With ${f.host.n} and ${f.senior.n}&lt;/p&gt;
+    &lt;div class=&quot;meta&quot;&gt;&lt;span class=&quot;mt&quot;&gt;${eur(f.price)} per person&lt;/span&gt;&lt;span class=&quot;mt&quot;&gt;${I(&#x27;clock&#x27;,&#x27;s&#x27;)}${f.dur}&lt;/span&gt;&lt;span class=&quot;mt&quot;&gt;${I(&#x27;users&#x27;,&#x27;s&#x27;)}Max 4 guests&lt;/span&gt;&lt;span class=&quot;mt&quot;&gt;Translated into ${f.host.langs.join(&#x27;, &#x27;)}&lt;/span&gt;${ml(f)}${S.residents[rname(f)].part?&#x27;&#x27;:&#x27;&lt;span class=&quot;mt paused&quot;&gt;Paused by care partner&lt;/span&gt;&#x27;}&lt;/div&gt;&lt;/div&gt;&lt;/button&gt;`;
+  if(rest.length)h+=`&lt;div class=&quot;sec&quot;&gt;&lt;h3 class=&quot;h3&quot;&gt;More stories from Lisbon residents&lt;/h3&gt;&lt;/div&gt;&lt;div class=&quot;list&quot;&gt;`+rest.map(e=&gt;`&lt;button class=&quot;card xcard&quot; data-a=&quot;detail&quot; data-v=&quot;${e.id}&quot;&gt;&lt;div class=&quot;thumb&quot;&gt;${art(e.pi,e.pal)}&lt;/div&gt;&lt;div style=&quot;flex:1;min-width:0&quot;&gt;&lt;h3&gt;${e.title}&lt;/h3&gt;&lt;p class=&quot;muted small&quot;&gt;${e.senior.n}, ${e.area}&lt;/p&gt;&lt;p class=&quot;muted small&quot;&gt;Translated into ${e.host.langs.join(&#x27;, &#x27;)}&lt;/p&gt;${S.residents[rname(e)].part?&#x27;&#x27;:&#x27;&lt;span class=&quot;mt paused&quot; style=&quot;margin-top:6px&quot;&gt;Paused by care partner&lt;/span&gt;&#x27;}${ml(e)?&#x27;&lt;div style=&quot;margin-top:6px&quot;&gt;&#x27;+ml(e)+&#x27;&lt;/div&gt;&#x27;:&#x27;&#x27;}&lt;div class=&quot;row sp&quot; style=&quot;margin-top:8px&quot;&gt;&lt;span class=&quot;price&quot; style=&quot;font-size:17px&quot;&gt;${eur(e.price)}&lt;/span&gt;&lt;span class=&quot;mt&quot;&gt;${e.dur}&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/button&gt;`).join(&#x27;&#x27;)+&#x27;&lt;/div&gt;&#x27;;
+  return h;
+}
+
+/* ---------- Concierge ---------- */
+function vConcierge(){
+  const list=PARTNERS.filter(p=&gt;S.cat===&#x27;All&#x27;||p.cat===S.cat);
+  return `&lt;div class=&quot;pad&quot; style=&quot;padding-bottom:0&quot;&gt;&lt;h1 class=&quot;h1&quot; style=&quot;font-size:24px&quot;&gt;Neighbourhood Concierge&lt;/h1&gt;
+    &lt;p class=&quot;muted&quot; style=&quot;margin-top:6px&quot;&gt;Book stays, tickets, ferries and transfers in Lisbon from verified local partners. Show your QR Neighbourhood Pass on arrival.&lt;/p&gt;
+    &lt;div class=&quot;chips&quot;&gt;${CATS.map(c=&gt;`&lt;button class=&quot;chip ${S.cat===c?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;cat&quot; data-v=&quot;${c}&quot;&gt;${c}&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;list&quot; style=&quot;margin-top:12px&quot;&gt;${list.map(p=&gt;`&lt;div class=&quot;card pcard&quot;&gt;&lt;div class=&quot;pic&quot;&gt;${I(p.ic)}&lt;/div&gt;&lt;div style=&quot;flex:1;min-width:0&quot;&gt;
+      &lt;span class=&quot;tagv&quot;&gt;${I(&#x27;shield&#x27;,&#x27;s&#x27;)}Verified Local Partner&lt;/span&gt;&lt;h3 class=&quot;h3&quot; style=&quot;font-size:15px;margin:3px 0 2px&quot;&gt;${p.n}&lt;/h3&gt;&lt;p class=&quot;muted small&quot;&gt;${p.s}&lt;/p&gt;
+      &lt;div class=&quot;meta&quot;&gt;&lt;span class=&quot;mt t&quot;&gt;${p.disc}&lt;/span&gt;${p.price?`&lt;span class=&quot;mt&quot;&gt;${p.price}&lt;/span&gt;`:&#x27;&#x27;}&lt;/div&gt;
+      &lt;div style=&quot;margin-top:10px&quot;&gt;${p.a===&#x27;book&#x27;?(S.cBooked[p.id]?`&lt;span class=&quot;ok-t&quot;&gt;${I(&#x27;check&#x27;,&#x27;s&#x27;)}Booked in app&lt;/span&gt;`:`&lt;button class=&quot;btn sm&quot; data-a=&quot;cbook&quot; data-v=&quot;${p.id}&quot;&gt;Book in app&lt;/button&gt;`):`&lt;button class=&quot;btn sm terra&quot; data-a=&quot;cqr&quot; data-v=&quot;${p.id}&quot;&gt;${I(&#x27;qr&#x27;,&#x27;s&#x27;)}Unlock QR deal&lt;/button&gt;`}&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;`;
+}
+
+/* ---------- My Pass ---------- */
+function vPass(){
+  const b=S.bookings[0];
+  let h=`&lt;div class=&quot;pad&quot; style=&quot;padding-bottom:6px&quot;&gt;&lt;h1 class=&quot;h1&quot; style=&quot;font-size:24px&quot;&gt;My Pass&lt;/h1&gt;&lt;/div&gt;`;
+  if(b){h+=`&lt;div class=&quot;pass&quot;&gt;&lt;p style=&quot;opacity:.8;font-size:12.5px&quot;&gt;${b.done?&#x27;Completed&#x27;:&#x27;Upcoming&#x27;}&lt;/p&gt;&lt;h2 class=&quot;h2&quot; style=&quot;margin-top:2px&quot;&gt;${b.exp.title}&lt;/h2&gt;
+    &lt;div class=&quot;meta&quot;&gt;&lt;span class=&quot;mt&quot;&gt;${b.date}&lt;/span&gt;&lt;span class=&quot;mt&quot;&gt;${b.guests} guest${b.guests&gt;1?&#x27;s&#x27;:&#x27;&#x27;}&lt;/span&gt;${b.memory?&#x27;&lt;span class=&quot;mt&quot;&gt;Memory Pack&lt;/span&gt;&#x27;:&#x27;&#x27;}&lt;/div&gt;
+    &lt;div class=&quot;qrw&quot;&gt;${qr(b.id)}&lt;/div&gt;&lt;p style=&quot;text-align:center;font-weight:700;letter-spacing:.04em&quot;&gt;${b.id}&lt;/p&gt;
+    &lt;p style=&quot;text-align:center;font-size:12.5px;opacity:.85;margin-top:4px&quot;&gt;Show at the meeting point and at partner venues for member discounts.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;row&quot; style=&quot;padding:0 16px 8px;gap:8px&quot;&gt;&lt;button class=&quot;btn sm grow&quot; data-a=&quot;translate&quot;&gt;${I(&#x27;msg&#x27;,&#x27;s&#x27;)}Translation backup&lt;/button&gt;${b.done?`&lt;button class=&quot;btn sm ghost grow&quot; data-a=&quot;thanks&quot;&gt;${I(&#x27;heart&#x27;,&#x27;s&#x27;)}${S.thanks?&#x27;Thank-you sent&#x27;:&#x27;Thank &#x27;+rname(b.exp)}&lt;/button&gt;`:`&lt;button class=&quot;btn sm ghost grow&quot; data-a=&quot;complete&quot;&gt;${I(&#x27;check&#x27;,&#x27;s&#x27;)}Session finished&lt;/button&gt;`}&lt;/div&gt;${b.done?`&lt;div class=&quot;card&quot; style=&quot;margin:0 16px 16px;width:auto&quot;&gt;&lt;div class=&quot;row&quot;&gt;${I(&#x27;star&#x27;,&#x27;l&#x27;)}&lt;div class=&quot;grow&quot;&gt;&lt;b&gt;How was your morning?&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;Reviews are open for you, your host and the care partner.&lt;/p&gt;&lt;/div&gt;${S.pendingReview?&#x27;&lt;button class=&quot;btn sm&quot; data-a=&quot;review&quot;&gt;Review&lt;/button&gt;&#x27;:&#x27;&lt;span class=&quot;ok-t&quot;&gt;Reviewed&lt;/span&gt;&#x27;}&lt;/div&gt;&lt;/div&gt;`:&#x27;&lt;p class=&quot;muted small&quot; style=&quot;padding:0 16px 16px&quot;&gt;Reviews and the thank-you letter open once the session is over.&lt;/p&gt;&#x27;}`;}
+  else h+=`&lt;div class=&quot;card empty&quot; style=&quot;margin:0 16px 16px;width:auto&quot;&gt;&lt;div class=&quot;lockover&quot; style=&quot;position:static;padding:0&quot;&gt;&lt;div class=&quot;lk&quot;&gt;${I(&#x27;qr&#x27;)}&lt;/div&gt;&lt;h3 class=&quot;h3&quot;&gt;No upcoming sessions&lt;/h3&gt;&lt;p class=&quot;muted small&quot;&gt;Book an experience to get your QR Neighbourhood Pass.&lt;/p&gt;&lt;button class=&quot;btn sm&quot; data-a=&quot;tab&quot; data-v=&quot;explore&quot;&gt;Find an experience&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`;
+  const wl=Object.keys(S.wait).filter(k=&gt;S.wait[k]);
+  if(wl.length)h+=`&lt;div class=&quot;sec&quot;&gt;&lt;h3 class=&quot;h3&quot;&gt;Waitlist&lt;/h3&gt;&lt;/div&gt;&lt;div class=&quot;list&quot; style=&quot;margin-bottom:16px&quot;&gt;${wl.map(k=&gt;{const e=EXPS.find(x=&gt;k.startsWith(x.id));return `&lt;div class=&quot;card&quot;&gt;&lt;b class=&quot;small&quot;&gt;${e.title}&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;${dates()[+k.slice(e.id.length)]}. We’ll message you if a seat opens.&lt;/p&gt;&lt;/div&gt;`;}).join(&#x27;&#x27;)}&lt;/div&gt;`;
+  // Memory vault
+  h+=`&lt;div class=&quot;sec&quot;&gt;&lt;h3 class=&quot;h3&quot;&gt;Memory Vault&lt;/h3&gt;&lt;span class=&quot;muted small&quot;&gt;${S.vault===&#x27;ready&#x27;?&#x27;12 photos, 1 video&#x27;:&#x27;&#x27;}&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;padding:0 16px&quot;&gt;`;
+  const tiles=Array.from({length:6},(_,i)=&gt;`&lt;div&gt;${art(i,[PAL.a,PAL.b,PAL.c,PAL.d][i%4])}&lt;/div&gt;`).join(&#x27;&#x27;);
+  const unlockedVideo=S.vault===&#x27;ready&#x27;||S.premium;
+  if(S.vault===&#x27;ready&#x27;){
+    h+=`&lt;div class=&quot;vault&quot;&gt;${Array.from({length:12},(_,i)=&gt;`&lt;div&gt;${art(i,[PAL.a,PAL.b,PAL.c,PAL.d][i%4])}&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;p class=&quot;muted small&quot; style=&quot;margin:8px 0 12px&quot;&gt;Candid photos taken by your host. Residents only appear when they have given media consent.&lt;/p&gt;`;
+  }else if(S.vault===&#x27;processing&#x27;){
+    h+=`&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;row&quot;&gt;${I(&#x27;cam&#x27;,&#x27;l&#x27;)}&lt;div class=&quot;grow&quot;&gt;&lt;b&gt;Your Memory Pack is being edited&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;Photos and the storytelling highlight arrive within 48 hours of your session.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;button class=&quot;btn sm ghost full&quot; style=&quot;margin-top:10px&quot; data-a=&quot;deliver&quot;&gt;Check delivery status&lt;/button&gt;&lt;/div&gt;&lt;div style=&quot;height:12px&quot;&gt;&lt;/div&gt;`;
+  }else{
+    h+=`&lt;div class=&quot;locked card&quot; style=&quot;padding:8px&quot;&gt;&lt;div class=&quot;vault&quot;&gt;${tiles}&lt;/div&gt;&lt;div class=&quot;lockover&quot;&gt;&lt;div class=&quot;lk&quot;&gt;${I(&#x27;lock&#x27;)}&lt;/div&gt;&lt;b&gt;Photos are not unlocked yet&lt;/b&gt;&lt;p class=&quot;small muted&quot;&gt;Add the Memory Pack (+€12) when you book to receive 10 to 15 edited candid photos and a 1 to 2 minute highlight.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;height:12px&quot;&gt;&lt;/div&gt;`;
+  }
+  h+=playerHTML(&#x27;vault&#x27;,`${unlockedVideo?&#x27;Storytelling highlight&#x27;:&#x27;Storytelling highlight, preview&#x27;}`,&#x27;Lurdes, 81&#x27;,!unlockedVideo,PAL.a);
+  if(!unlockedVideo)h+=`&lt;div class=&quot;row&quot; style=&quot;margin-top:8px;gap:8px&quot;&gt;&lt;button class=&quot;btn sm grow&quot; data-a=&quot;premium&quot;&gt;Unlock with Premium&lt;/button&gt;&lt;button class=&quot;btn sm ghost grow&quot; data-a=&quot;tab&quot; data-v=&quot;explore&quot;&gt;Book with Memory Pack&lt;/button&gt;&lt;/div&gt;`;
+  h+=`&lt;/div&gt;`;
+  // Gift
+  h+=`&lt;div class=&quot;sec&quot; style=&quot;margin-top:16px&quot;&gt;&lt;h3 class=&quot;h3&quot;&gt;Gift a Story&lt;/h3&gt;&lt;/div&gt;&lt;div style=&quot;padding:0 16px&quot;&gt;&lt;div class=&quot;gift&quot;&gt;&lt;p style=&quot;opacity:.85&quot;&gt;Prepaid experience vouchers from €35 to €100 for friends, family or teams.&lt;/p&gt;&lt;div class=&quot;row&quot; style=&quot;margin-top:14px;gap:8px&quot;&gt;&lt;button class=&quot;btn sm&quot; style=&quot;background:#fff;color:var(--green)&quot; data-a=&quot;gift&quot; data-v=&quot;buy&quot;&gt;${I(&#x27;gift&#x27;,&#x27;s&#x27;)}Buy a gift card&lt;/button&gt;&lt;button class=&quot;btn sm&quot; style=&quot;background:rgba(255,255,255,.16);color:#fff&quot; data-a=&quot;gift&quot; data-v=&quot;redeem&quot;&gt;Redeem&lt;/button&gt;&lt;/div&gt;${S.credit?`&lt;p style=&quot;margin-top:10px;font-weight:700&quot;&gt;Gift balance: ${eur(S.credit)}&lt;/p&gt;`:&#x27;&#x27;}&lt;/div&gt;&lt;/div&gt;`;
+  return h;
+}
+
+/* ---------- player ---------- */
+function playerHTML(key,label,who,locked,pal,caps=CAPS,dur=30){
+  if(!PL[key])PL[key]={t:0};
+  Object.assign(PL[key],{dur,locked,caps});
+  const p=PL[key],ci=Math.min(caps.length-1,Math.floor(p.t/dur*caps.length));
+  return `&lt;div class=&quot;player&quot;&gt;${art(3,pal)}&lt;span class=&quot;who&quot;&gt;${who}${locked?&#x27; &lt;span class=&quot;pv&quot;&gt;Preview&lt;/span&gt;&#x27;:&#x27;&#x27;}&lt;/span&gt;&lt;p class=&quot;cap&quot; id=&quot;cap-${key}&quot;&gt;${p.t?caps[ci]:label}&lt;/p&gt;
+  &lt;div class=&quot;ctl&quot;&gt;&lt;button class=&quot;pbtn&quot; data-a=&quot;play&quot; data-v=&quot;${key}&quot; aria-label=&quot;Play or pause&quot;&gt;${I(playing===key?&#x27;pause&#x27;:&#x27;play&#x27;)}&lt;/button&gt;&lt;div class=&quot;prog&quot;&gt;&lt;i id=&quot;pr-${key}&quot; style=&quot;width:${p.t/dur*100}%&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;span class=&quot;tmr&quot; id=&quot;tm-${key}&quot;&gt;${fmt(p.t)} / ${fmt(dur)}&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;`;
+}
+const fmt=t=&gt;`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,&#x27;0&#x27;)}`;
+function togglePlay(key){
+  if(playing===key){stopPlay();return;}
+  stopPlay();playing=key;const p=PL[key];if(p.t&gt;=p.dur)p.t=0;
+  setBtn(key,true);
+  timer=setInterval(()=&gt;{p.t+=.25;
+    const ci=Math.min(p.caps.length-1,Math.floor(p.t/p.dur*p.caps.length));
+    const c=document.getElementById(&#x27;cap-&#x27;+key),pr=document.getElementById(&#x27;pr-&#x27;+key),tm=document.getElementById(&#x27;tm-&#x27;+key);
+    if(c)c.textContent=p.caps[ci];if(pr)pr.style.width=(p.t/p.dur*100)+&#x27;%&#x27;;if(tm)tm.textContent=fmt(p.t)+&#x27; / &#x27;+fmt(p.dur);
+    if(p.locked&amp;&amp;p.t&gt;=8){stopPlay();toast(&#x27;Preview ended. Unlock the full story with Premium or a Memory Pack.&#x27;);}
+    else if(p.t&gt;=p.dur){stopPlay();}
+  },250);
+}
+function stopPlay(){if(timer)clearInterval(timer);timer=null;if(playing)setBtn(playing,false);playing=null;}
+function setBtn(key,on){document.querySelectorAll(`[data-a=&quot;play&quot;][data-v=&quot;${key}&quot;]`).forEach(b=&gt;b.innerHTML=I(on?&#x27;pause&#x27;:&#x27;play&#x27;));}
+
+/* ---------- Stories ---------- */
+function vStories(){
+  let h=`&lt;div class=&quot;pad&quot; style=&quot;padding-bottom:6px&quot;&gt;&lt;h1 class=&quot;h1&quot; style=&quot;font-size:24px&quot;&gt;Story Archive&lt;/h1&gt;&lt;p class=&quot;muted&quot; style=&quot;margin-top:6px&quot;&gt;Recorded with residents who chose to share, and who can withdraw a story at any time.&lt;/p&gt;&lt;/div&gt;`;
+  if(!S.premium)h+=`&lt;div class=&quot;prem&quot;&gt;&lt;h2 class=&quot;h2&quot;&gt;Premium Traveller Pass&lt;/h2&gt;&lt;p class=&quot;small&quot; style=&quot;opacity:.9;margin-top:4px&quot;&gt;For long stays, planning ahead or listening from home.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Unlimited access to session videos&lt;/li&gt;&lt;li&gt;The full audio story archive&lt;/li&gt;&lt;li&gt;Priority booking and early access to new dates&lt;/li&gt;&lt;li&gt;25% off a professional translator&lt;/li&gt;&lt;li&gt;Priority chat with your host&lt;/li&gt;&lt;li&gt;Extra partner discounts&lt;/li&gt;&lt;/ul&gt;&lt;button class=&quot;btn full&quot; data-a=&quot;premium&quot;&gt;See plans from €7.99&lt;/button&gt;&lt;/div&gt;`;
+  else h+=`&lt;div class=&quot;card&quot; style=&quot;margin:4px 16px 14px;width:auto&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;div class=&quot;sicon&quot;&gt;${I(&#x27;star&#x27;)}&lt;/div&gt;&lt;div class=&quot;grow&quot;&gt;&lt;b&gt;Premium is active&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;Every story and video is unlocked.&lt;/p&gt;&lt;/div&gt;&lt;button class=&quot;btn sm ghost&quot; data-a=&quot;chat&quot;&gt;${I(&#x27;msg&#x27;,&#x27;s&#x27;)}Host chat&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`;
+  h+=`&lt;div class=&quot;sec&quot;&gt;&lt;h3 class=&quot;h3&quot;&gt;Listen from home&lt;/h3&gt;&lt;button class=&quot;chip ${S.notify?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;notify&quot; style=&quot;font-size:12px;padding:5px 10px&quot;&gt;${S.notify?&#x27;Alerts on&#x27;:&#x27;Alerts off&#x27;}&lt;/button&gt;&lt;/div&gt;&lt;p class=&quot;muted small&quot; style=&quot;padding:0 16px 10px&quot;&gt;Follow a storyteller and get a message when a new story is shared.&lt;/p&gt;&lt;div class=&quot;tellers&quot;&gt;${TELLERS.filter(t=&gt;S.residents[t[0]].pub).map(([n,a,c])=&gt;`&lt;div class=&quot;teller&quot;&gt;&lt;div class=&quot;av&quot; style=&quot;background:${c}&quot;&gt;${n[0]}&lt;/div&gt;&lt;b class=&quot;small&quot;&gt;${n}, ${a}&lt;/b&gt;&lt;button class=&quot;btn sm ${S.follow[n]?&#x27;ghost&#x27;:&#x27;&#x27;}&quot; style=&quot;width:100%;margin-top:8px&quot; data-a=&quot;follow&quot; data-v=&quot;${n}&quot;&gt;${S.follow[n]?&#x27;Following&#x27;:&#x27;Follow&#x27;}&lt;/button&gt;&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;div class=&quot;sec&quot; style=&quot;margin-top:14px&quot;&gt;&lt;h3 class=&quot;h3&quot;&gt;All stories&lt;/h3&gt;&lt;/div&gt;`;
+  h+=`&lt;div class=&quot;list&quot;&gt;${STORIES.filter(s=&gt;S.residents[s.who.split(&#x27;,&#x27;)[0]].pub).map(s=&gt;{const open=S.premium||s.free;return `&lt;button class=&quot;card story&quot; data-a=&quot;story&quot; data-v=&quot;${s.id}&quot;&gt;&lt;div class=&quot;sicon&quot; ${open?&#x27;&#x27;:&#x27;style=&quot;background:var(--surface2);color:var(--muted)&quot;&#x27;}&gt;${I(open?(s.type===&#x27;Video&#x27;?&#x27;video&#x27;:&#x27;head&#x27;):&#x27;lock&#x27;)}&lt;/div&gt;&lt;div style=&quot;flex:1;min-width:0&quot;&gt;&lt;b style=&quot;display:block&quot;&gt;${s.t}&lt;/b&gt;&lt;span class=&quot;muted small&quot;&gt;${s.who}, ${s.area}&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;text-align:right&quot;&gt;&lt;span class=&quot;mt&quot;&gt;${s.type}, ${s.len}&lt;/span&gt;${s.isNew?&#x27;&lt;div class=&quot;good small&quot; style=&quot;margin-top:4px&quot;&gt;New&lt;/div&gt;&#x27;:&#x27;&#x27;}${s.free&amp;&amp;!S.premium?&#x27;&lt;div class=&quot;good small&quot; style=&quot;margin-top:4px&quot;&gt;Free&lt;/div&gt;&#x27;:&#x27;&#x27;}&lt;/div&gt;&lt;/button&gt;`}).join(&#x27;&#x27;)}&lt;/div&gt;`;
+  h+=`&lt;div class=&quot;sec&quot; style=&quot;margin-top:18px&quot;&gt;&lt;h3 class=&quot;h3&quot;&gt;Community meetups&lt;/h3&gt;&lt;span class=&quot;muted small&quot;&gt;Open to everyone&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;list&quot;&gt;${MEETUPS.map(m=&gt;`&lt;div class=&quot;card&quot;&gt;&lt;b&gt;${m.t}&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;${m.when}, ${m.where}&lt;/p&gt;&lt;p class=&quot;small&quot; style=&quot;margin-top:4px&quot;&gt;${m.d}&lt;/p&gt;&lt;div style=&quot;margin-top:8px&quot;&gt;${S.rsvp[m.id]?`&lt;span class=&quot;ok-t&quot;&gt;${I(&#x27;check&#x27;,&#x27;s&#x27;)}You’re going&lt;/span&gt;&lt;button class=&quot;btn sm ghost&quot; style=&quot;margin-left:8px&quot; data-a=&quot;rsvp&quot; data-v=&quot;${m.id}&quot;&gt;Cancel&lt;/button&gt;`:`&lt;button class=&quot;btn sm&quot; data-a=&quot;rsvp&quot; data-v=&quot;${m.id}&quot;&gt;Join meetup&lt;/button&gt;`}&lt;/div&gt;&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;`;
+  return h;
+}
+
+/* ---------- Profile ---------- */
+function partnerBody(){
+  const org=&#x27;Centro Sénior Memórias de Alfama&#x27;,share=S.bookings.reduce((a,x)=&gt;a+x.exp.price*x.guests*.12,0);
+  const sw=(n,k,l)=&gt;`&lt;div class=&quot;row sp&quot; style=&quot;padding:6px 0&quot;&gt;&lt;span class=&quot;small&quot;&gt;${l}&lt;/span&gt;&lt;button class=&quot;sw&quot; role=&quot;switch&quot; aria-checked=&quot;${S.residents[n][k]}&quot; aria-label=&quot;${n}: ${l}&quot; data-a=&quot;rtog&quot; data-v=&quot;${n}|${k}&quot;&gt;&lt;/button&gt;&lt;/div&gt;`;
+  return `&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;row sp&quot;&gt;&lt;div&gt;&lt;b&gt;${org}&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;Verified care partner&lt;/p&gt;&lt;/div&gt;&lt;span class=&quot;vc&quot;&gt;${I(&#x27;check&#x27;,&#x27;s&#x27;)}Agreement signed&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;stats&quot; style=&quot;margin-top:10px&quot;&gt;&lt;div class=&quot;stat&quot;&gt;&lt;b&gt;${S.bookings.length}&lt;/b&gt;&lt;span class=&quot;small muted&quot;&gt;sessions booked through the app&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;b&gt;${eur(share)}&lt;/b&gt;&lt;span class=&quot;small muted&quot;&gt;activity funding from those bookings&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;b&gt;${S.bookings.filter(x=&gt;x.pfb&amp;&amp;x.pfb.feel===&#x27;Enjoyed it&#x27;).length} of ${S.bookings.filter(x=&gt;x.pfb).length}&lt;/b&gt;&lt;span class=&quot;small muted&quot;&gt;sessions the resident enjoyed, from your feedback&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;lbl&quot;&gt;Upcoming sessions&lt;/div&gt;${S.bookings.length?S.bookings.map(x=&gt;`&lt;div class=&quot;card&quot; style=&quot;margin-bottom:8px&quot;&gt;&lt;b class=&quot;small&quot;&gt;${x.exp.title}&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;${x.date}, ${x.guests} guest${x.guests&gt;1?&#x27;s&#x27;:&#x27;&#x27;}, host ${x.exp.host.n}&lt;/p&gt;&lt;p class=&quot;small&quot; style=&quot;margin-top:4px&quot;&gt;Guest trust: ${trustLabel()}&lt;/p&gt;${x.pfb?`&lt;span class=&quot;ok-t&quot; style=&quot;margin-top:6px&quot;&gt;${I(&#x27;check&#x27;,&#x27;s&#x27;)}Feedback recorded: resident ${x.pfb.feel.toLowerCase()}&lt;/span&gt;`:x.done?`&lt;button class=&quot;btn sm&quot; style=&quot;margin-top:8px&quot; data-a=&quot;pfeed&quot; data-v=&quot;${x.id}&quot;&gt;Record resident feedback&lt;/button&gt;`:&#x27;&lt;p class=&quot;muted small&quot; style=&quot;margin-top:6px&quot;&gt;Feedback opens after the session.&lt;/p&gt;&#x27;}&lt;/div&gt;`).join(&#x27;&#x27;):&#x27;&lt;p class=&quot;muted small&quot;&gt;No sessions yet. Book one as a tourist to see it here.&lt;/p&gt;&#x27;}
+  &lt;div class=&quot;lbl&quot;&gt;Residents and consent&lt;/div&gt;&lt;p class=&quot;muted small&quot; style=&quot;margin-bottom:8px&quot;&gt;Changes apply in the app straight away. Residents can withdraw at any time.&lt;/p&gt;${TELLERS.map(([n,a,c])=&gt;`&lt;div class=&quot;card&quot; style=&quot;margin-bottom:8px&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;div class=&quot;av&quot; style=&quot;background:${c};width:36px;height:36px;font-size:14px&quot;&gt;${n[0]}&lt;/div&gt;&lt;b&gt;${n}, ${a}&lt;/b&gt;&lt;/div&gt;${sw(n,&#x27;part&#x27;,&#x27;Takes part in sessions&#x27;)}${sw(n,&#x27;media&#x27;,&#x27;Allows host photos&#x27;)}${sw(n,&#x27;pub&#x27;,&#x27;Stories visible in the app&#x27;)}&lt;/div&gt;`).join(&#x27;&#x27;)}`;
+}
+function hostBody(){
+  return S.bookings.length?S.bookings.map(x=&gt;`&lt;div class=&quot;card&quot; style=&quot;margin-bottom:8px&quot;&gt;&lt;b class=&quot;small&quot;&gt;${x.exp.title}&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;${x.date}, ${x.guests} guest${x.guests&gt;1?&#x27;s&#x27;:&#x27;&#x27;}, booked by Emma Dal&lt;/p&gt;&lt;p class=&quot;small&quot; style=&quot;margin-top:4px&quot;&gt;Your earnings: &lt;b&gt;${eur(x.exp.price*x.guests*.7)}&lt;/b&gt;&lt;/p&gt;&lt;p class=&quot;small&quot; style=&quot;margin-top:4px&quot;&gt;Guest trust: ${trustLabel()}&lt;/p&gt;${x.hfb?`&lt;span class=&quot;ok-t&quot; style=&quot;margin-top:6px&quot;&gt;${I(&#x27;check&#x27;,&#x27;s&#x27;)}Group reviewed&lt;/span&gt;`:x.done?`&lt;button class=&quot;btn sm&quot; style=&quot;margin-top:8px&quot; data-a=&quot;hfeed&quot; data-v=&quot;${x.id}&quot;&gt;Review this group&lt;/button&gt;`:&#x27;&lt;p class=&quot;muted small&quot; style=&quot;margin-top:6px&quot;&gt;Review opens after the session.&lt;/p&gt;&#x27;}&lt;/div&gt;`).join(&#x27;&#x27;):&#x27;&lt;p class=&quot;muted small&quot;&gt;No sessions yet. Book one as a tourist to see it here.&lt;/p&gt;&#x27;;
+}
+function vProfile(){
+  const roleSeg=`&lt;div style=&quot;padding:16px 16px 0&quot;&gt;&lt;p class=&quot;small muted&quot; style=&quot;margin-bottom:6px&quot;&gt;Viewing as&lt;/p&gt;&lt;div class=&quot;seg&quot;&gt;${[[&#x27;tourist&#x27;,&#x27;Tourist&#x27;],[&#x27;host&#x27;,&#x27;Host&#x27;],[&#x27;partner&#x27;,&#x27;Care partner&#x27;]].map(([r,l])=&gt;`&lt;button class=&quot;${S.role===r?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;role&quot; data-v=&quot;${r}&quot;&gt;${l}&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;/div&gt;`;
+  if(S.role===&#x27;host&#x27;)return roleSeg+`&lt;div class=&quot;pad&quot; style=&quot;padding-top:8px&quot;&gt;&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;person&quot;&gt;&lt;div class=&quot;av&quot; style=&quot;background:#1F4D3A&quot;&gt;I&lt;/div&gt;&lt;div class=&quot;grow&quot;&gt;&lt;h3 class=&quot;h3&quot;&gt;Inês, host&lt;/h3&gt;&lt;p class=&quot;muted small&quot;&gt;Architecture student in Alfama. Translates into English and French.&lt;/p&gt;&lt;div class=&quot;vchips&quot;&gt;&lt;span class=&quot;vc&quot;&gt;${I(&#x27;check&#x27;,&#x27;s&#x27;)}ID verified&lt;/span&gt;&lt;span class=&quot;vc&quot;&gt;${I(&#x27;check&#x27;,&#x27;s&#x27;)}Background cleared&lt;/span&gt;&lt;span class=&quot;vc&quot;&gt;${I(&#x27;check&#x27;,&#x27;s&#x27;)}Tax registered&lt;/span&gt;&lt;span class=&quot;vc&quot;&gt;${I(&#x27;check&#x27;,&#x27;s&#x27;)}Training complete&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;stats&quot; style=&quot;margin-top:12px&quot;&gt;&lt;div class=&quot;stat&quot;&gt;&lt;b&gt;${eur(S.bookings.reduce((a,x)=&gt;a+x.exp.price*x.guests*.7,0))}&lt;/b&gt;&lt;span class=&quot;small muted&quot;&gt;your earnings from booked sessions (70% of each ticket)&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;b&gt;${S.bookings.length}&lt;/b&gt;&lt;span class=&quot;small muted&quot;&gt;sessions booked&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;lbl&quot;&gt;Your sessions&lt;/div&gt;${hostBody()}&lt;div class=&quot;lbl&quot;&gt;What guests said&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;${S.reviews.given.map(r=&gt;`&lt;div class=&quot;rev&quot;&gt;&lt;div class=&quot;row sp&quot;&gt;&lt;b class=&quot;small&quot;&gt;Guest review&lt;/b&gt;${stars(r.st)}&lt;/div&gt;&lt;p class=&quot;small&quot; style=&quot;margin-top:3px&quot;&gt;${r.t}&lt;/p&gt;&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;/div&gt;`;
+  if(S.role===&#x27;partner&#x27;)return roleSeg+`&lt;div class=&quot;pad&quot; style=&quot;padding-top:8px&quot;&gt;${partnerBody()}&lt;/div&gt;`;
+  const k=S.kyc,yourHours=S.bookings.reduce((a,b)=&gt;a+b.exp.hrs*b.guests,0);
+  const vrow=(ok,l)=&gt;`&lt;span class=&quot;vc ${ok?&#x27;&#x27;:&#x27;t&#x27;}&quot;&gt;${I(ok?&#x27;check&#x27;:&#x27;alert&#x27;,&#x27;s&#x27;)}${l}&lt;/span&gt;`;
+  let h=roleSeg+`&lt;div class=&quot;pad&quot;&gt;&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;person&quot;&gt;&lt;div class=&quot;av&quot; style=&quot;background:var(--terra)&quot;&gt;E&lt;/div&gt;&lt;div class=&quot;grow&quot;&gt;&lt;h3 class=&quot;h3&quot;&gt;Emma Dal&lt;/h3&gt;&lt;p class=&quot;muted small&quot;&gt;Slow traveller, Erasmus exchange&lt;/p&gt;
+    &lt;div class=&quot;vchips&quot;&gt;${vrow(k.id===true,&#x27;ID verified&#x27;)}${vrow(k.selfie===true,&#x27;Live selfie&#x27;)}${vrow(k.code,&#x27;Code of Conduct signed&#x27;)}&lt;/div&gt;&lt;p class=&quot;small&quot; style=&quot;margin-top:8px;display:flex;align-items:center;gap:5px;flex-wrap:wrap&quot;&gt;${I(&#x27;shield&#x27;,&#x27;s&#x27;)}&lt;b&gt;Trust score:&lt;/b&gt; ${trustLabel()}&lt;/p&gt;&lt;p class=&quot;muted small&quot;&gt;Hosts and care partners see this before accepting your booking.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+    ${verified()?&#x27;&#x27;:`&lt;button class=&quot;btn sm full&quot; style=&quot;margin-top:12px&quot; data-a=&quot;kyc&quot;&gt;Complete verification&lt;/button&gt;`}&lt;/div&gt;&lt;/div&gt;`;
+  h+=`&lt;button class=&quot;card matchcard&quot; style=&quot;margin:0 16px 16px&quot; data-a=&quot;join&quot;&gt;&lt;div class=&quot;sicon&quot;&gt;${I(&#x27;handshake&#x27;)}&lt;/div&gt;&lt;div class=&quot;grow&quot;&gt;&lt;b&gt;${S.joined?&#x27;Application sent&#x27;:&#x27;Join as a host or volunteer&#x27;}&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;${S.joined?`${S.joined.role}. Training ${S.joined.done} of 4 complete.`:&#x27;Paid student hosts, community volunteers and care partners. Training included.&#x27;}&lt;/p&gt;&lt;/div&gt;${I(&#x27;chev&#x27;)}&lt;/button&gt;`;
+  h+=`&lt;div class=&quot;safety&quot;&gt;&lt;h3 class=&quot;h3&quot;&gt;${I(&#x27;alert&#x27;)}24/7 Coordinator Support&lt;/h3&gt;&lt;p class=&quot;small&quot; style=&quot;margin-top:4px&quot;&gt;A coordinator is on duty during every session. Anyone in the group, the host or the care partner can stop a session at any time.&lt;/p&gt;
+    &lt;div class=&quot;sgrid&quot;&gt;&lt;button data-a=&quot;safety&quot; data-v=&quot;call&quot;&gt;${I(&#x27;phone&#x27;)}Call now&lt;/button&gt;&lt;button class=&quot;alt&quot; data-a=&quot;safety&quot; data-v=&quot;report&quot;&gt;${I(&#x27;msg&#x27;)}Report&lt;/button&gt;&lt;button data-a=&quot;safety&quot; data-v=&quot;stop&quot;&gt;${I(&#x27;stop&#x27;)}Stop session&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;`;
+  h+=`&lt;div class=&quot;sec&quot;&gt;&lt;h3 class=&quot;h3&quot;&gt;Impact in Lisbon&lt;/h3&gt;&lt;/div&gt;&lt;div style=&quot;padding:0 16px&quot;&gt;&lt;div class=&quot;stats&quot;&gt;
+    &lt;div class=&quot;stat&quot;&gt;&lt;b&gt;${Math.round(S.impact.hours).toLocaleString(&#x27;en&#x27;)}&lt;/b&gt;&lt;span class=&quot;small muted&quot;&gt;hours of time spent together across generations&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;stat&quot;&gt;&lt;b&gt;${S.impact.stories}&lt;/b&gt;&lt;span class=&quot;small muted&quot;&gt;local stories archived with consent&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;stat&quot;&gt;&lt;b&gt;4&lt;/b&gt;&lt;span class=&quot;small muted&quot;&gt;care partners across Alfama, Mouraria, Graça and Cais do Sodré&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;stat&quot;&gt;&lt;b&gt;${S.impact.sessions}&lt;/b&gt;&lt;span class=&quot;small muted&quot;&gt;supervised sessions, max 4 guests each&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;p class=&quot;small muted&quot; style=&quot;margin-top:8px&quot;&gt;${yourHours?`Your bookings added ${yourHours} hours of shared time. `:&#x27;&#x27;}Every session is planned with a local care partner, so residents take part safely and on their own terms.&lt;/p&gt;&lt;/div&gt;`;
+  h+=`&lt;div class=&quot;sec&quot; style=&quot;margin-top:14px&quot;&gt;&lt;h3 class=&quot;h3&quot;&gt;Supported by&lt;/h3&gt;&lt;/div&gt;&lt;div style=&quot;padding:0 16px&quot;&gt;&lt;div class=&quot;sponsors&quot;&gt;&lt;div class=&quot;sponsor&quot;&gt;&lt;b&gt;Fundação Laços&lt;/b&gt;Social innovation grant&lt;/div&gt;&lt;div class=&quot;sponsor&quot;&gt;&lt;b&gt;Rede Turismo Responsável&lt;/b&gt;Sustainable tourism partner&lt;/div&gt;&lt;div class=&quot;sponsor&quot;&gt;&lt;b&gt;Academia de Turismo do Tejo&lt;/b&gt;Student host programme&lt;/div&gt;&lt;div class=&quot;sponsor&quot;&gt;&lt;b&gt;Your organisation&lt;/b&gt;&lt;button class=&quot;btn sm&quot; style=&quot;margin-top:6px&quot; data-a=&quot;sponsor&quot;&gt;Become a sponsor&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;sec&quot; style=&quot;margin-top:14px&quot;&gt;&lt;h3 class=&quot;h3&quot;&gt;Reviews&lt;/h3&gt;&lt;/div&gt;&lt;div style=&quot;padding:0 16px&quot;&gt;&lt;div class=&quot;seg&quot;&gt;${[[&#x27;given&#x27;,&#x27;By you&#x27;],[&#x27;received&#x27;,&#x27;About you&#x27;],[&#x27;partner&#x27;,&#x27;From partners&#x27;]].map(([k2,l])=&gt;`&lt;button class=&quot;${S.rv===k2?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;rv&quot; data-v=&quot;${k2}&quot;&gt;${l}&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
+    &lt;div class=&quot;card&quot;&gt;${S.rv===&#x27;given&#x27;&amp;&amp;S.pendingReview&amp;&amp;(S.bookings.find(x=&gt;x.id===S.pendingReview.bid)||{}).done?`&lt;div class=&quot;rev row sp&quot;&gt;&lt;div&gt;&lt;b&gt;${S.pendingReview.title}&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;Waiting for your review&lt;/p&gt;&lt;/div&gt;&lt;button class=&quot;btn sm&quot; data-a=&quot;review&quot;&gt;Review&lt;/button&gt;&lt;/div&gt;`:&#x27;&#x27;}${S.reviews[S.rv].map(r=&gt;`&lt;div class=&quot;rev&quot;&gt;&lt;div class=&quot;row sp&quot;&gt;&lt;b class=&quot;small&quot;&gt;${r.who}&lt;/b&gt;${stars(r.st)}&lt;/div&gt;&lt;p class=&quot;small&quot; style=&quot;margin-top:3px&quot;&gt;${r.t}&lt;/p&gt;${r.word?`&lt;p class=&quot;small muted&quot; style=&quot;margin-top:4px&quot;&gt;To ${r.word.to}: “${r.word.t}”&lt;/p&gt;`:&#x27;&#x27;}&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;/div&gt;`;
+  h+=`&lt;div class=&quot;sec&quot; style=&quot;margin-top:14px&quot;&gt;&lt;h3 class=&quot;h3&quot;&gt;Trust and compliance&lt;/h3&gt;&lt;/div&gt;&lt;div style=&quot;padding:0 16px&quot;&gt;&lt;div class=&quot;trust&quot; style=&quot;margin-top:0&quot;&gt;
+    &lt;div class=&quot;tb&quot;&gt;${I(&#x27;shield&#x27;)}&lt;div&gt;&lt;b&gt;Government-Verified&lt;/b&gt;Registered tourism operator&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;tb&quot;&gt;${I(&#x27;umbrella&#x27;)}&lt;div&gt;&lt;b&gt;Civil liability&lt;/b&gt;Insurance on every session&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;tb&quot;&gt;${I(&#x27;heart&#x27;)}&lt;div&gt;&lt;b&gt;Personal accident&lt;/b&gt;Cover for guests, hosts and residents&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;tb&quot;&gt;${I(&#x27;lock&#x27;)}&lt;div&gt;&lt;b&gt;Data minimisation&lt;/b&gt;We keep your verification result, not extra copies&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;details class=&quot;card&quot;&gt;&lt;summary&gt;How we verify everyone ${I(&#x27;chev&#x27;,&#x27;s&#x27;)}&lt;/summary&gt;
+      &lt;div class=&quot;tier&quot;&gt;&lt;b&gt;Travellers.&lt;/b&gt; Passport or ID scan plus a live selfie, and a signed Traveller Code of Conduct before the first booking.&lt;/div&gt;
+      &lt;div class=&quot;tier&quot;&gt;&lt;b&gt;Local and student hosts.&lt;/b&gt; Government ID, criminal background clearance and tax-compliance onboarding.&lt;/div&gt;
+      &lt;div class=&quot;tier&quot;&gt;&lt;b&gt;Community volunteers.&lt;/b&gt; ID check, a reference from their association, and training before helping at meetups or care homes.&lt;/div&gt;
+      &lt;div class=&quot;tier&quot;&gt;&lt;b&gt;Residents and care partners.&lt;/b&gt; Participation is voluntary, with written or digital consent from the resident (or guardian) and the supervising care partner. Consent can be withdrawn at any time.&lt;/div&gt;&lt;/details&gt;
+    &lt;/div&gt;`;
+  return h;
+}
+
+/* ---------- sheets ---------- */
+function openSheet(s){S.sheet=s;renderSheet();document.getElementById(&#x27;backdrop&#x27;).classList.add(&#x27;on&#x27;);document.getElementById(&#x27;sheet&#x27;).classList.add(&#x27;on&#x27;);document.getElementById(&#x27;sbody&#x27;).scrollTop=0;}
+function closeSheet(){stopPlay();clearInterval(tTimer);S.sheet=null;document.getElementById(&#x27;backdrop&#x27;).classList.remove(&#x27;on&#x27;);document.getElementById(&#x27;sheet&#x27;).classList.remove(&#x27;on&#x27;);render();}
+const head=(t,sub=&#x27;&#x27;)=&gt;`&lt;div class=&quot;shead&quot;&gt;&lt;div&gt;&lt;h2 class=&quot;h2&quot;&gt;${t}&lt;/h2&gt;${sub?`&lt;p class=&quot;muted small&quot; style=&quot;margin-top:4px&quot;&gt;${sub}&lt;/p&gt;`:&#x27;&#x27;}&lt;/div&gt;&lt;button class=&quot;x&quot; data-a=&quot;close&quot; aria-label=&quot;Close&quot;&gt;${I(&#x27;x&#x27;)}&lt;/button&gt;&lt;/div&gt;`;
+function renderSheet(){
+  const s=S.sheet,B=document.getElementById(&#x27;sbody&#x27;),F=document.getElementById(&#x27;sfoot&#x27;);let b=&#x27;&#x27;,f=&#x27;&#x27;;
+  if(!s)return;
+  const e=s.exp?EXPS.find(x=&gt;x.id===s.exp):null;
+  if(s.t===&#x27;detail&#x27;){
+    b=`&lt;div style=&quot;border-radius:16px;overflow:hidden;margin-bottom:12px;position:relative&quot;&gt;${art(e.pi,e.pal)}&lt;button class=&quot;x&quot; data-a=&quot;close&quot; aria-label=&quot;Close&quot; style=&quot;position:absolute;top:10px;right:10px&quot;&gt;${I(&#x27;x&#x27;)}&lt;/button&gt;&lt;/div&gt;
+      ${e.flag?&#x27;&lt;span class=&quot;flag&quot;&gt;Flagship experience&lt;/span&gt;&#x27;:&#x27;&#x27;}&lt;h2 class=&quot;h2&quot;&gt;${e.title}&lt;/h2&gt;
+      &lt;div class=&quot;meta&quot;&gt;&lt;span class=&quot;mt&quot;&gt;${I(&#x27;pin&#x27;,&#x27;s&#x27;)}${e.area}&lt;/span&gt;&lt;span class=&quot;mt&quot;&gt;${I(&#x27;clock&#x27;,&#x27;s&#x27;)}${e.dur}&lt;/span&gt;&lt;span class=&quot;mt&quot;&gt;${I(&#x27;users&#x27;,&#x27;s&#x27;)}Max 4 guests&lt;/span&gt;&lt;span class=&quot;mt g&quot;&gt;Care partner supervised&lt;/span&gt;${e.themes.map(t=&gt;`&lt;span class=&quot;mt t&quot;&gt;${t}&lt;/span&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
+      &lt;p style=&quot;margin-top:10px&quot;&gt;${e.blurb}&lt;/p&gt;
+      &lt;div class=&quot;trust&quot;&gt;
+        &lt;div class=&quot;tb&quot;&gt;${I(&#x27;handshake&#x27;)}&lt;div&gt;&lt;b&gt;Revocable consent&lt;/b&gt;Residents can pause or leave at any time&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;tb&quot;&gt;${I(&#x27;camoff&#x27;)}&lt;div&gt;&lt;b&gt;No personal filming&lt;/b&gt;Phones stay away during stories&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;tb&quot;&gt;${I(&#x27;users&#x27;)}&lt;div&gt;&lt;b&gt;Partner supervised&lt;/b&gt;${e.partner}&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;tb&quot;&gt;${I(&#x27;umbrella&#x27;)}&lt;div&gt;&lt;b&gt;Insured session&lt;/b&gt;Civil liability and personal accident&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;lbl&quot;&gt;Itinerary&lt;/div&gt;&lt;ul class=&quot;tl&quot;&gt;${e.plan.map(([t,d])=&gt;`&lt;li&gt;&lt;span class=&quot;tm&quot;&gt;${t}&lt;/span&gt;&lt;span class=&quot;pt&quot;&gt;&lt;/span&gt;&lt;span&gt;${d}&lt;/span&gt;&lt;/li&gt;`).join(&#x27;&#x27;)}&lt;/ul&gt;
+      &lt;div class=&quot;lbl&quot;&gt;Who you’ll meet&lt;/div&gt;
+      &lt;div class=&quot;card person&quot;&gt;&lt;div class=&quot;av&quot; style=&quot;background:${e.host.c}&quot;&gt;${e.host.n[0]}&lt;/div&gt;&lt;div&gt;&lt;b&gt;${e.host.n}, your host&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;${e.host.d}&lt;/p&gt;&lt;div class=&quot;vchips&quot;&gt;&lt;span class=&quot;vc&quot;&gt;${I(&#x27;check&#x27;,&#x27;s&#x27;)}ID verified&lt;/span&gt;&lt;span class=&quot;vc&quot;&gt;${I(&#x27;check&#x27;,&#x27;s&#x27;)}Background cleared&lt;/span&gt;&lt;span class=&quot;vc&quot;&gt;${I(&#x27;check&#x27;,&#x27;s&#x27;)}Tax registered&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+      ${e.senior?`&lt;div class=&quot;card person&quot; style=&quot;margin-top:8px&quot;&gt;&lt;div class=&quot;av&quot; style=&quot;background:${e.senior.c}&quot;&gt;${e.senior.n[0]}&lt;/div&gt;&lt;div&gt;&lt;b&gt;${e.senior.n}, storyteller&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;${e.senior.d}&lt;/p&gt;&lt;div class=&quot;vchips&quot;&gt;&lt;span class=&quot;vc&quot;&gt;${I(&#x27;check&#x27;,&#x27;s&#x27;)}Consent active, revocable&lt;/span&gt;&lt;span class=&quot;vc&quot;&gt;${I(&#x27;cam&#x27;,&#x27;s&#x27;)}${S.residents[rname(e)].media?&#x27;Opted in to host photos&#x27;:&#x27;No photos&#x27;}&lt;/span&gt;&lt;/div&gt;&lt;p class=&quot;muted small&quot; style=&quot;margin-top:6px&quot;&gt;Consent co-signed with ${e.partner}.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;`:&#x27;&#x27;}
+      &lt;div class=&quot;lbl&quot;&gt;Next dates&lt;/div&gt;&lt;div class=&quot;dates&quot;&gt;${dates().map((d,i)=&gt;{const n=DSEATS[e.id][i];return `&lt;button class=&quot;${s.di===i?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;${n?&#x27;pickDate&#x27;:&#x27;waitlist&#x27;}&quot; data-v=&quot;${i}&quot;&gt;&lt;b&gt;${d}&lt;/b&gt;${n?`${n} of 4 seats left`:`&lt;span class=&quot;full&quot;&gt;${S.wait[e.id+i]?&#x27;On waitlist&#x27;:&#x27;Full, join waitlist&#x27;}&lt;/span&gt;`}&lt;/button&gt;`;}).join(&#x27;&#x27;)}&lt;/div&gt;
+      &lt;p class=&quot;muted small&quot; style=&quot;margin-top:8px&quot;&gt;Free cancellation up to 48 hours before. Later cancellations aren’t refunded, because the resident prepares for your visit.&lt;/p&gt;
+      &lt;div class=&quot;lbl&quot;&gt;Language support&lt;/div&gt;
+      &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;rev row&quot; style=&quot;gap:10px&quot;&gt;${I(&#x27;users&#x27;)}&lt;div&gt;&lt;b class=&quot;small&quot;&gt;Your host translates live&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;${rname(e)} tells the story in Portuguese. ${e.host.n} is a local who also speaks ${e.host.langs.join(&#x27; and &#x27;)}, and translates it live. Included with every ticket.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;rev row&quot; style=&quot;gap:10px&quot;&gt;${I(&#x27;msg&#x27;)}&lt;div&gt;&lt;b class=&quot;small&quot;&gt;AI backup on the host’s device&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;For an unclear word or local expression, so your phone stays away. Audio is processed live and not stored.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;rev row&quot; style=&quot;gap:10px&quot;&gt;${I(&#x27;star&#x27;)}&lt;div&gt;&lt;b class=&quot;small&quot;&gt;Professional translator&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;For other languages or private sessions. €20 an hour, so +${eur(proBase(e))} for this ${e.dur} session, for the whole group. Premium members get 25% off. Choose it at checkout.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;rule&quot;&gt;${I(&#x27;camoff&#x27;,&#x27;l&#x27;)}&lt;div&gt;&lt;b&gt;Why there’s no personal filming&lt;/b&gt;&lt;p class=&quot;small&quot; style=&quot;margin-top:3px&quot;&gt;Residents are hosts, not attractions. Only your verified host takes a few discreet, pre-approved photos, and only of people who have opted in. Add the Memory Pack at checkout to receive them.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;`;
+    f=S.residents[rname(e)].part?`&lt;div class=&quot;sfoot&quot;&gt;&lt;div&gt;&lt;span class=&quot;price&quot;&gt;${eur(e.price)}&lt;/span&gt;&lt;span class=&quot;muted small&quot;&gt; per person&lt;/span&gt;&lt;/div&gt;&lt;button class=&quot;btn grow&quot; data-a=&quot;book&quot; data-v=&quot;${e.id}&quot; ${s.di==null?&#x27;disabled&#x27;:&#x27;&#x27;}&gt;${s.di==null?&#x27;All dates full&#x27;:&#x27;Book &#x27;+dates()[s.di]}&lt;/button&gt;&lt;/div&gt;`:`&lt;div class=&quot;sfoot&quot;&gt;&lt;p class=&quot;small muted grow&quot;&gt;${rname(e)} is taking a break. The care partner has paused new bookings.&lt;/p&gt;&lt;/div&gt;`;
+  }
+  else if(s.t===&#x27;book&#x27;||s.t===&#x27;kyc&#x27;){
+    if(s.step===1||s.t===&#x27;kyc&#x27;){
+      const k=S.kyc,item=(key,ic,t,d)=&gt;`&lt;div class=&quot;kyc ${k[key]===true?&#x27;ok&#x27;:&#x27;&#x27;}&quot;&gt;&lt;div class=&quot;kic&quot;&gt;${I(ic)}&lt;/div&gt;&lt;div class=&quot;grow&quot;&gt;&lt;b&gt;${t}&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;${d}&lt;/p&gt;&lt;/div&gt;${k[key]===true?`&lt;span class=&quot;ok-t&quot;&gt;${I(&#x27;check&#x27;,&#x27;s&#x27;)}Verified&lt;/span&gt;`:k[key]===&#x27;busy&#x27;?&#x27;&lt;span class=&quot;spin&quot; aria-label=&quot;Checking&quot;&gt;&lt;/span&gt;&#x27;:`&lt;button class=&quot;btn sm&quot; data-a=&quot;scan&quot; data-v=&quot;${key}&quot;&gt;Start&lt;/button&gt;`}&lt;/div&gt;`;
+      b=(s.t===&#x27;book&#x27;?`&lt;div class=&quot;steps&quot;&gt;&lt;i class=&quot;on&quot;&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;`:&#x27;&#x27;)+head(&#x27;Safety check&#x27;,&#x27;Once per traveller. Takes about a minute.&#x27;)+
+        item(&#x27;id&#x27;,&#x27;idcard&#x27;,&#x27;Passport or ID scan&#x27;,&#x27;Checked automatically, then the image is discarded&#x27;)+item(&#x27;selfie&#x27;,&#x27;face&#x27;,&#x27;Live selfie&#x27;,&#x27;Confirms the ID belongs to you&#x27;)+
+        `&lt;div class=&quot;coc&quot;&gt;&lt;b&gt;Traveller Code of Conduct&lt;/b&gt;&lt;ul&gt;&lt;li&gt;No personal photos or video of residents. Your host captures consented moments only.&lt;/li&gt;&lt;li&gt;Arrive on time and stay with the group of up to 4 guests.&lt;/li&gt;&lt;li&gt;Ask before touching belongings or entering anyone’s home.&lt;/li&gt;&lt;li&gt;Follow the care partner’s guidance at all times.&lt;/li&gt;&lt;li&gt;Respect a resident’s choice to pause or end a story.&lt;/li&gt;&lt;/ul&gt;
+        &lt;label class=&quot;check&quot;&gt;&lt;input type=&quot;checkbox&quot; data-a=&quot;coc&quot; ${k.code?&#x27;checked&#x27;:&#x27;&#x27;}&gt;I agree to the Traveller Code of Conduct&lt;/label&gt;&lt;/div&gt;`;
+      f=`&lt;div class=&quot;sfoot&quot;&gt;&lt;button class=&quot;btn full&quot; data-a=&quot;${s.t===&#x27;book&#x27;?&#x27;step2&#x27;:&#x27;close&#x27;}&quot; ${verified()?&#x27;&#x27;:&#x27;disabled&#x27;}&gt;${s.t===&#x27;book&#x27;?&#x27;Continue to checkout&#x27;:&#x27;Done&#x27;}&lt;/button&gt;&lt;/div&gt;`;
+    }else{
+      const tickets=e.price*S.guests,mem=S.memory?12:0,prem=S.premAdd&amp;&amp;!S.premium?9.99:0,sub=tickets+mem+prem+(S.tr===&#x27;pro&#x27;?pro(e):0),cr=Math.min(S.credit,sub),tot=sub-cr;
+      b=`&lt;div class=&quot;steps&quot;&gt;&lt;i class=&quot;on&quot;&gt;&lt;/i&gt;&lt;i class=&quot;on&quot;&gt;&lt;/i&gt;&lt;/div&gt;`+head(&#x27;Checkout&#x27;,e.title)+
+        `&lt;div class=&quot;opt&quot;&gt;&lt;div class=&quot;grow&quot;&gt;&lt;b&gt;Guests&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;${eur(e.price)} per person, ${DSEATS[e.id][s.di]} seats left on ${dates()[s.di]}&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;stepper&quot;&gt;&lt;button data-a=&quot;guests&quot; data-v=&quot;-1&quot; aria-label=&quot;Fewer guests&quot; ${S.guests&lt;=1?&#x27;disabled&#x27;:&#x27;&#x27;}&gt;${I(&#x27;minus&#x27;,&#x27;s&#x27;)}&lt;/button&gt;&lt;span&gt;${S.guests}&lt;/span&gt;&lt;button data-a=&quot;guests&quot; data-v=&quot;1&quot; aria-label=&quot;More guests&quot; ${S.guests&gt;=Math.min(4,DSEATS[e.id][s.di])?&#x27;disabled&#x27;:&#x27;&#x27;}&gt;${I(&#x27;plus&#x27;,&#x27;s&#x27;)}&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;opt ${S.memory?&#x27;on&#x27;:&#x27;&#x27;}&quot;&gt;&lt;div class=&quot;grow&quot;&gt;&lt;b&gt;Photo and Video Memory Pack, +€12&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;10 to 15 edited candid photos and a consented 1 to 2 minute story highlight, within 48 hours&lt;/p&gt;&lt;/div&gt;&lt;button class=&quot;sw&quot; role=&quot;switch&quot; aria-checked=&quot;${S.memory}&quot; aria-label=&quot;Memory Pack&quot; data-a=&quot;tg&quot; data-v=&quot;memory&quot;&gt;&lt;/button&gt;&lt;/div&gt;
+        ${S.premium?`&lt;div class=&quot;opt on&quot;&gt;&lt;div class=&quot;grow&quot;&gt;&lt;b&gt;Premium Traveller Pass&lt;/b&gt;&lt;p class=&quot;good small&quot;&gt;Active. Partner discounts apply.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;`:`&lt;div class=&quot;opt ${S.premAdd?&#x27;on&#x27;:&#x27;&#x27;}&quot;&gt;&lt;div class=&quot;grow&quot;&gt;&lt;b&gt;Add Premium Pass, €9.99 a month&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;Priority booking, 25% off professional translators, all session videos, full audio archive, priority host chat, partner discounts&lt;/p&gt;&lt;/div&gt;&lt;button class=&quot;sw&quot; role=&quot;switch&quot; aria-checked=&quot;${S.premAdd}&quot; aria-label=&quot;Premium Pass&quot; data-a=&quot;tg&quot; data-v=&quot;premAdd&quot;&gt;&lt;/button&gt;&lt;/div&gt;`}
+        &lt;div class=&quot;lbl&quot; style=&quot;margin-top:12px&quot;&gt;Translation&lt;/div&gt;${[[&#x27;host&#x27;,`Your host translates into ${e.host.langs.join(&#x27; or &#x27;)}`,&#x27;Included with every ticket, with AI backup on the host’s device&#x27;],[&#x27;pro&#x27;,&#x27;Professional translator&#x27;,`For other languages or private sessions. €20 an hour: +${eur(pro(e))} for this ${e.dur} session, whole group.${S.premium||S.premAdd?&#x27; Includes your 25% Premium discount.&#x27;:&#x27; Premium members get 25% off.&#x27;}`]].map(([k,t,d])=&gt;`&lt;button class=&quot;opt ${S.tr===k?&#x27;on&#x27;:&#x27;&#x27;}&quot; style=&quot;width:100%;text-align:left&quot; data-a=&quot;tr&quot; data-v=&quot;${k}&quot;&gt;&lt;div class=&quot;grow&quot;&gt;&lt;b&gt;${t}&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;${d}&lt;/p&gt;&lt;/div&gt;&lt;span class=&quot;radio ${S.tr===k?&#x27;on&#x27;:&#x27;&#x27;}&quot;&gt;&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;)}
+        &lt;div class=&quot;lbl&quot; style=&quot;margin-top:12px&quot;&gt;Gift card&lt;/div&gt;&lt;div class=&quot;field&quot;&gt;&lt;input id=&quot;gcode&quot; placeholder=&quot;Enter gift code&quot; autocomplete=&quot;off&quot;&gt;&lt;button class=&quot;btn sm&quot; data-a=&quot;applyGift&quot;&gt;Apply&lt;/button&gt;&lt;/div&gt;
+        ${S.credit?`&lt;p class=&quot;good small&quot; style=&quot;margin-top:6px&quot;&gt;Gift balance of ${eur(S.credit)} will be applied.&lt;/p&gt;`:&#x27;&#x27;}
+        &lt;div class=&quot;sum&quot;&gt;&lt;div class=&quot;ln&quot;&gt;&lt;span&gt;${S.guests} × ${eur(e.price)} tickets&lt;/span&gt;&lt;span&gt;${eur(tickets)}&lt;/span&gt;&lt;/div&gt;${mem?`&lt;div class=&quot;ln&quot;&gt;&lt;span&gt;Memory Pack&lt;/span&gt;&lt;span&gt;${eur(mem)}&lt;/span&gt;&lt;/div&gt;`:&#x27;&#x27;}${prem?`&lt;div class=&quot;ln&quot;&gt;&lt;span&gt;Premium Pass, first month&lt;/span&gt;&lt;span&gt;${eur(prem)}&lt;/span&gt;&lt;/div&gt;`:&#x27;&#x27;}${S.tr===&#x27;pro&#x27;?`&lt;div class=&quot;ln&quot;&gt;&lt;span&gt;Professional translator, ${e.dur}&lt;/span&gt;&lt;span&gt;${eur(proBase(e))}&lt;/span&gt;&lt;/div&gt;${S.premium||S.premAdd?`&lt;div class=&quot;ln good&quot;&gt;&lt;span&gt;Premium discount, 25%&lt;/span&gt;&lt;span&gt;−${eur(proBase(e)*.25)}&lt;/span&gt;&lt;/div&gt;`:&#x27;&#x27;}`:&#x27;&#x27;}${cr?`&lt;div class=&quot;ln good&quot;&gt;&lt;span&gt;Gift card&lt;/span&gt;&lt;span&gt;−${eur(cr)}&lt;/span&gt;&lt;/div&gt;`:&#x27;&#x27;}&lt;div class=&quot;ln tot&quot;&gt;&lt;span&gt;Total&lt;/span&gt;&lt;span&gt;${eur(tot)}&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;sum&quot; hidden&gt;&lt;b&gt;Where your ticket money goes&lt;/b&gt;&lt;div class=&quot;split&quot;&gt;&lt;i style=&quot;width:70%;background:var(--green)&quot;&gt;&lt;/i&gt;&lt;i style=&quot;width:12%;background:var(--terra)&quot;&gt;&lt;/i&gt;&lt;i style=&quot;width:18%;background:var(--muted)&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+        &lt;div class=&quot;legend&quot;&gt;&lt;div&gt;&lt;span&gt;&lt;span class=&quot;sw-dot&quot; style=&quot;background:var(--green)&quot;&gt;&lt;/span&gt;Host, 70%&lt;/span&gt;&lt;b&gt;${eur(tickets*.7)}&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;&lt;span class=&quot;sw-dot&quot; style=&quot;background:var(--terra)&quot;&gt;&lt;/span&gt;Care partner, 12%&lt;/span&gt;&lt;b&gt;${eur(tickets*.12)}&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;&lt;span class=&quot;sw-dot&quot; style=&quot;background:var(--muted)&quot;&gt;&lt;/span&gt;Platform, 18%&lt;/span&gt;&lt;b&gt;${eur(tickets*.18)}&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;p class=&quot;muted small&quot; style=&quot;margin-top:8px&quot;&gt;Split shown on tickets only.&lt;/p&gt;&lt;/div&gt;&lt;p class=&quot;muted small&quot; style=&quot;margin-top:10px&quot;&gt;Free cancellation up to 48 hours before the session.&lt;/p&gt;`;
+      f=`&lt;div class=&quot;sfoot&quot;&gt;&lt;button class=&quot;btn ghost sm&quot; data-a=&quot;step1&quot;&gt;Back&lt;/button&gt;&lt;button class=&quot;btn grow&quot; data-a=&quot;confirm&quot;&gt;Confirm booking, ${eur(tot)}&lt;/button&gt;&lt;/div&gt;`;
+    }
+  }
+  else if(s.t===&#x27;done&#x27;){
+    const bk=S.bookings[0];
+    b=`&lt;div class=&quot;done&quot;&gt;&lt;div class=&quot;big&quot;&gt;${I(&#x27;check&#x27;,&#x27;l&#x27;)}&lt;/div&gt;&lt;h2 class=&quot;h2&quot;&gt;Booking confirmed&lt;/h2&gt;&lt;p class=&quot;muted&quot; style=&quot;margin-top:6px&quot;&gt;${bk.exp.title}&lt;br&gt;${bk.date}, ${bk.guests} guest${bk.guests&gt;1?&#x27;s&#x27;:&#x27;&#x27;}&lt;/p&gt;
+      &lt;div class=&quot;card&quot; style=&quot;margin-top:14px;text-align:left&quot;&gt;&lt;div class=&quot;row&quot;&gt;${I(&#x27;qr&#x27;,&#x27;l&#x27;)}&lt;div&gt;&lt;b&gt;Your QR Neighbourhood Pass is ready&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;Find it in My Pass. ${bk.memory?&#x27;Your Memory Pack arrives within 48 hours of the session.&#x27;:&#x27;&#x27;}&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`;
+    f=`&lt;div class=&quot;sfoot&quot;&gt;&lt;button class=&quot;btn full&quot; data-a=&quot;toPass&quot;&gt;View My Pass&lt;/button&gt;&lt;/div&gt;`;
+  }
+  else if(s.t===&#x27;safety&#x27;){
+    if(s.mode===&#x27;call&#x27;){b=head(&#x27;24/7 Coordinator Support&#x27;)+`&lt;div class=&quot;done&quot;&gt;&lt;div class=&quot;big&quot; style=&quot;background:var(--red-soft);color:var(--red)&quot;&gt;${s.connected?I(&#x27;phone&#x27;,&#x27;l&#x27;):&#x27;&lt;span class=&quot;spin&quot; style=&quot;width:28px;height:28px&quot;&gt;&lt;/span&gt;&#x27;}&lt;/div&gt;&lt;h3 class=&quot;h3&quot;&gt;${s.connected?&#x27;Connected to Ana, on-duty coordinator&#x27;:&#x27;Connecting you to the coordinator&#x27;}&lt;/h3&gt;&lt;p class=&quot;muted small&quot; style=&quot;margin-top:6px&quot;&gt;${s.connected?&#x27;Ana can see your session, your host and the care partner on duty.&#x27;:&#x27;Average answer time is under a minute.&#x27;}&lt;/p&gt;&lt;/div&gt;`;f=`&lt;div class=&quot;sfoot&quot;&gt;&lt;button class=&quot;btn red full&quot; data-a=&quot;close&quot;&gt;End call&lt;/button&gt;&lt;/div&gt;`;}
+    else if(s.mode===&#x27;report&#x27;){b=head(&#x27;Report a concern&#x27;,&#x27;Sent straight to the coordinator on duty. You can stay anonymous to the host.&#x27;)+`&lt;div class=&quot;chips&quot; style=&quot;padding-top:0&quot;&gt;${[&#x27;Safety&#x27;,&#x27;Behaviour&#x27;,&#x27;Consent or filming&#x27;,&#x27;Venue&#x27;,&#x27;Other&#x27;].map(c=&gt;`&lt;button class=&quot;chip ${s.cat===c?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;rcat&quot; data-v=&quot;${c}&quot;&gt;${c}&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;textarea id=&quot;rtext&quot; placeholder=&quot;What happened?&quot; style=&quot;margin-top:10px&quot;&gt;&lt;/textarea&gt;`;f=`&lt;div class=&quot;sfoot&quot;&gt;&lt;button class=&quot;btn red full&quot; data-a=&quot;sendReport&quot;&gt;Send report&lt;/button&gt;&lt;/div&gt;`;}
+    else if(s.mode===&#x27;stop&#x27;){b=head(&#x27;Stop this session?&#x27;)+(s.stopped?`&lt;div class=&quot;done&quot;&gt;&lt;div class=&quot;big&quot; style=&quot;background:var(--red-soft);color:var(--red)&quot;&gt;${I(&#x27;stop&#x27;,&#x27;l&#x27;)}&lt;/div&gt;&lt;h3 class=&quot;h3&quot;&gt;Session stopped&lt;/h3&gt;&lt;p class=&quot;muted small&quot; style=&quot;margin-top:6px&quot;&gt;The coordinator and the care partner have been alerted and will contact everyone in the group. If anyone is in danger, call 112.&lt;/p&gt;&lt;/div&gt;`:`&lt;p&gt;Stopping ends the session for everyone, alerts the coordinator and notifies the care partner. Any resident can also stop a session.&lt;/p&gt;&lt;div class=&quot;rule&quot; style=&quot;background:var(--red-soft)&quot;&gt;${I(&#x27;alert&#x27;)}&lt;p class=&quot;small&quot;&gt;In an emergency, call 112 first.&lt;/p&gt;&lt;/div&gt;`);f=s.stopped?`&lt;div class=&quot;sfoot&quot;&gt;&lt;button class=&quot;btn ghost full&quot; data-a=&quot;close&quot;&gt;Close&lt;/button&gt;&lt;/div&gt;`:`&lt;div class=&quot;sfoot&quot;&gt;&lt;button class=&quot;btn ghost&quot; data-a=&quot;close&quot;&gt;Cancel&lt;/button&gt;&lt;button class=&quot;btn red grow&quot; data-a=&quot;doStop&quot;&gt;Stop session now&lt;/button&gt;&lt;/div&gt;`;}
+    else{b=head(&#x27;Help is here, 24/7&#x27;,&#x27;A coordinator is on duty for every session.&#x27;)+`&lt;div class=&quot;sgrid&quot; style=&quot;grid-template-columns:1fr&quot;&gt;&lt;button data-a=&quot;safety&quot; data-v=&quot;call&quot; style=&quot;flex-direction:row;justify-content:center;padding:14px&quot;&gt;${I(&#x27;phone&#x27;)}Call the coordinator&lt;/button&gt;&lt;button class=&quot;alt&quot; data-a=&quot;safety&quot; data-v=&quot;report&quot; style=&quot;flex-direction:row;justify-content:center;padding:14px&quot;&gt;${I(&#x27;msg&#x27;)}Report a concern&lt;/button&gt;&lt;button data-a=&quot;safety&quot; data-v=&quot;stop&quot; style=&quot;flex-direction:row;justify-content:center;padding:14px&quot;&gt;${I(&#x27;stop&#x27;)}Stop the session&lt;/button&gt;&lt;/div&gt;&lt;p class=&quot;muted small&quot; style=&quot;margin-top:12px&quot;&gt;In an emergency, call 112 first.&lt;/p&gt;`;}
+  }
+  else if(s.t===&#x27;cbook&#x27;){
+    const p=PARTNERS.find(x=&gt;x.id===s.id);
+    b=head(p.n,p.s)+`&lt;div class=&quot;meta&quot; style=&quot;margin-top:0&quot;&gt;&lt;span class=&quot;mt t&quot;&gt;${p.disc}&lt;/span&gt;&lt;span class=&quot;mt&quot;&gt;${p.price}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;lbl&quot;&gt;When&lt;/div&gt;&lt;div class=&quot;chips&quot; style=&quot;padding-top:0&quot;&gt;${[&#x27;Today&#x27;,&#x27;Tomorrow&#x27;,&#x27;Saturday&#x27;].map(d=&gt;`&lt;button class=&quot;chip ${s.day===d?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;cday&quot; data-v=&quot;${d}&quot;&gt;${d}&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;div class=&quot;opt&quot; style=&quot;margin-top:12px&quot;&gt;&lt;div class=&quot;grow&quot;&gt;&lt;b&gt;Guests&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;stepper&quot;&gt;&lt;button data-a=&quot;cq&quot; data-v=&quot;-1&quot; ${s.q&lt;=1?&#x27;disabled&#x27;:&#x27;&#x27;} aria-label=&quot;Fewer&quot;&gt;${I(&#x27;minus&#x27;,&#x27;s&#x27;)}&lt;/button&gt;&lt;span&gt;${s.q}&lt;/span&gt;&lt;button data-a=&quot;cq&quot; data-v=&quot;1&quot; ${s.q&gt;=6?&#x27;disabled&#x27;:&#x27;&#x27;} aria-label=&quot;More&quot;&gt;${I(&#x27;plus&#x27;,&#x27;s&#x27;)}&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;p class=&quot;muted small&quot;&gt;Booked and paid in the app. Show your QR Neighbourhood Pass on arrival.&lt;/p&gt;`;
+    f=`&lt;div class=&quot;sfoot&quot;&gt;&lt;button class=&quot;btn full&quot; data-a=&quot;cconfirm&quot;&gt;Book in app&lt;/button&gt;&lt;/div&gt;`;
+  }
+  else if(s.t===&#x27;cqr&#x27;){
+    const p=PARTNERS.find(x=&gt;x.id===s.id);
+    b=head(p.n,&#x27;Deal unlocked&#x27;)+`&lt;div class=&quot;card&quot; style=&quot;text-align:center&quot;&gt;&lt;div style=&quot;width:180px;margin:4px auto 10px&quot;&gt;${qr(p.id+&#x27;deal&#x27;)}&lt;/div&gt;&lt;b&gt;${p.disc}&lt;/b&gt;&lt;p class=&quot;muted small&quot; style=&quot;margin-top:4px&quot;&gt;Show this code at the counter. Valid today.&lt;/p&gt;&lt;/div&gt;`;
+    f=`&lt;div class=&quot;sfoot&quot;&gt;&lt;button class=&quot;btn full&quot; data-a=&quot;close&quot;&gt;Done&lt;/button&gt;&lt;/div&gt;`;
+  }
+  else if(s.t===&#x27;premium&#x27;){
+    b=head(&#x27;Premium Traveller Pass&#x27;,&#x27;Browsing stays free. Premium unlocks the rest.&#x27;)+`&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;rev&quot;&gt;${I(&#x27;video&#x27;,&#x27;s&#x27;)} Unlimited session videos&lt;/div&gt;&lt;div class=&quot;rev&quot;&gt;${I(&#x27;head&#x27;,&#x27;s&#x27;)} The full audio story archive&lt;/div&gt;&lt;div class=&quot;rev&quot;&gt;${I(&#x27;clock&#x27;,&#x27;s&#x27;)} Priority booking and early access to new dates&lt;/div&gt;&lt;div class=&quot;rev&quot;&gt;${I(&#x27;users&#x27;,&#x27;s&#x27;)} 25% off a professional translator&lt;/div&gt;&lt;div class=&quot;rev&quot;&gt;${I(&#x27;msg&#x27;,&#x27;s&#x27;)} Priority chat with your host&lt;/div&gt;&lt;div class=&quot;rev&quot;&gt;${I(&#x27;ticket&#x27;,&#x27;s&#x27;)} Extra partner discounts&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;plan&quot;&gt;&lt;button class=&quot;${S.plan===&#x27;month&#x27;?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;plan&quot; data-v=&quot;month&quot;&gt;&lt;b&gt;Monthly&lt;/b&gt;&lt;div class=&quot;price&quot; style=&quot;font-size:18px&quot;&gt;€9.99&lt;/div&gt;&lt;span class=&quot;muted small&quot;&gt;For long stays and listening from home&lt;/span&gt;&lt;/button&gt;&lt;button class=&quot;${S.plan===&#x27;trip&#x27;?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;plan&quot; data-v=&quot;trip&quot;&gt;&lt;b&gt;Trip pass&lt;/b&gt;&lt;div class=&quot;price&quot; style=&quot;font-size:18px&quot;&gt;€7.99&lt;/div&gt;&lt;span class=&quot;muted small&quot;&gt;14 days for a short visit, no renewal&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;`;
+    f=`&lt;div class=&quot;sfoot&quot;&gt;&lt;button class=&quot;btn full&quot; data-a=&quot;subscribe&quot;&gt;${S.plan===&#x27;month&#x27;?&#x27;Start Premium, €9.99 a month&#x27;:&#x27;Get the 14-day trip pass, €7.99&#x27;}&lt;/button&gt;&lt;/div&gt;`;
+  }
+  else if(s.t===&#x27;story&#x27;){
+    const st=STORIES.find(x=&gt;x.id===s.id),caps=st.id===&#x27;s1&#x27;?CAPS:[`${st.who} recorded this story at the ${st.area} senior centre.`,`“${st.t}”`,&#x27;The recording was made with written consent, co-signed by the care partner.&#x27;,&#x27;She or he can ask for it to be removed at any time.&#x27;];
+    b=head(st.t,`${st.who}, ${st.area}, ${st.type.toLowerCase()} ${st.len}`)+playerHTML(&#x27;st-&#x27;+st.id,&#x27;Press play to listen&#x27;,st.who,false,[PAL.a,PAL.b,PAL.c,PAL.d][STORIES.indexOf(st)%4],caps,24)+``;
+  }
+  else if(s.t===&#x27;gift&#x27;){
+    const g=S.gift;
+    b=head(&#x27;Gift a Story&#x27;)+`&lt;div class=&quot;seg&quot;&gt;&lt;button class=&quot;${g.tab===&#x27;buy&#x27;?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;gtab&quot; data-v=&quot;buy&quot;&gt;Buy&lt;/button&gt;&lt;button class=&quot;${g.tab===&#x27;redeem&#x27;?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;gtab&quot; data-v=&quot;redeem&quot;&gt;Redeem&lt;/button&gt;&lt;/div&gt;`;
+    if(g.tab===&#x27;buy&#x27;&amp;&amp;g.made){b+=`&lt;div class=&quot;gift&quot;&gt;&lt;p style=&quot;opacity:.85&quot;&gt;A story for ${g.made.to||&#x27;someone special&#x27;}&lt;/p&gt;&lt;div class=&quot;amt&quot;&gt;${eur(g.made.amt)}&lt;/div&gt;&lt;span class=&quot;code&quot;&gt;${g.made.code}&lt;/span&gt;&lt;/div&gt;&lt;p class=&quot;muted small&quot; style=&quot;margin-top:10px&quot;&gt;Sent to ${g.made.email||&#x27;the recipient&#x27;}. The code can be redeemed in the app or at checkout.&lt;/p&gt;`;f=`&lt;div class=&quot;sfoot&quot;&gt;&lt;button class=&quot;btn ghost grow&quot; data-a=&quot;newGift&quot;&gt;Buy another&lt;/button&gt;&lt;button class=&quot;btn grow&quot; data-a=&quot;close&quot;&gt;Done&lt;/button&gt;&lt;/div&gt;`;}
+    else if(g.tab===&#x27;buy&#x27;){b+=`&lt;div class=&quot;amts&quot;&gt;${[35,50,75,100].map(a=&gt;`&lt;button class=&quot;${g.amt===a?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;gamt&quot; data-v=&quot;${a}&quot;&gt;€${a}&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
+      &lt;select id=&quot;gfor&quot; class=&quot;inp&quot; aria-label=&quot;Who is it for&quot;&gt;&lt;option&gt;For a friend or family member&lt;/option&gt;&lt;option&gt;For a team (HR or corporate)&lt;/option&gt;&lt;/select&gt;
+      &lt;input id=&quot;gto&quot; class=&quot;inp&quot; placeholder=&quot;Recipient name&quot;&gt;&lt;input id=&quot;gemail&quot; class=&quot;inp&quot; type=&quot;email&quot; placeholder=&quot;Recipient email&quot;&gt;&lt;textarea id=&quot;gmsg&quot; placeholder=&quot;Add a message (optional)&quot;&gt;&lt;/textarea&gt;`;
+      f=`&lt;div class=&quot;sfoot&quot;&gt;&lt;button class=&quot;btn full&quot; data-a=&quot;buyGift&quot;&gt;${I(&#x27;gift&#x27;,&#x27;s&#x27;)}Buy gift card, €${g.amt}&lt;/button&gt;&lt;/div&gt;`;}
+    else{b+=`&lt;p class=&quot;muted small&quot; style=&quot;margin-bottom:10px&quot;&gt;Enter a gift code. The balance is saved to your wallet and used at checkout.&lt;/p&gt;&lt;div class=&quot;field&quot;&gt;&lt;input id=&quot;rcode&quot; placeholder=&quot;Gift code&quot; autocomplete=&quot;off&quot;&gt;&lt;button class=&quot;btn sm&quot; data-a=&quot;redeem&quot;&gt;Redeem&lt;/button&gt;&lt;/div&gt;${S.credit?`&lt;p class=&quot;good&quot; style=&quot;margin-top:10px&quot;&gt;Wallet balance: ${eur(S.credit)}&lt;/p&gt;`:&#x27;&#x27;}`;}
+  }
+  else if(s.t===&#x27;chat&#x27;){
+    b=head(&#x27;Inês, your host&#x27;,&#x27;Priority chat, usually replies within an hour&#x27;)+`&lt;div class=&quot;chat&quot; id=&quot;chatlog&quot;&gt;${S.chat.map(m=&gt;`&lt;div class=&quot;msg ${m.m}&quot;&gt;${m.t}&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;`;
+    f=`&lt;div class=&quot;sfoot&quot;&gt;&lt;input id=&quot;cmsg&quot; class=&quot;inp&quot; style=&quot;margin:0&quot; placeholder=&quot;Write a message&quot;&gt;&lt;button class=&quot;btn sm&quot; data-a=&quot;send&quot;&gt;Send&lt;/button&gt;&lt;/div&gt;`;
+  }
+  else if(s.t===&#x27;review&#x27;){
+    b=head(&#x27;Review your session&#x27;,S.pendingReview.title)+`&lt;p class=&quot;small muted&quot;&gt;Reviews go both ways: your host and the care partner review the group too.&lt;/p&gt;&lt;div class=&quot;lbl&quot;&gt;Rate the session and your host&lt;/div&gt;&lt;div class=&quot;starpick&quot;&gt;${[1,2,3,4,5].map(n=&gt;`&lt;button class=&quot;${n&lt;=(s.st||0)?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;rstar&quot; data-v=&quot;${n}&quot; aria-label=&quot;${n} stars&quot;&gt;${I(&#x27;star&#x27;,&#x27;l&#x27;)}&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;textarea id=&quot;rvtext&quot; placeholder=&quot;What made it memorable?&quot;&gt;${s.rv||&#x27;&#x27;}&lt;/textarea&gt;&lt;div class=&quot;lbl&quot;&gt;A few words for ${rname(S.pendingReview.exp)}&lt;/div&gt;&lt;p class=&quot;muted small&quot; style=&quot;margin-bottom:6px&quot;&gt;Storytellers aren’t rated. The care partner reads your words to ${rname(S.pendingReview.exp)}.&lt;/p&gt;&lt;textarea id=&quot;rvword&quot; placeholder=&quot;Optional&quot;&gt;${s.word||&#x27;&#x27;}&lt;/textarea&gt;`;
+    f=`&lt;div class=&quot;sfoot&quot;&gt;&lt;button class=&quot;btn full&quot; data-a=&quot;sendReview&quot; ${s.st?&#x27;&#x27;:&#x27;disabled&#x27;}&gt;Post review&lt;/button&gt;&lt;/div&gt;`;
+  }
+  else if(s.t===&#x27;match&#x27;){
+    b=head(&#x27;Get matched&#x27;,&#x27;Choose what you want to hear about and we’ll match you with storytellers.&#x27;)+`&lt;div class=&quot;lbl&quot; style=&quot;margin-top:0&quot;&gt;Themes&lt;/div&gt;&lt;div class=&quot;wrapchips&quot;&gt;${THEMES.map(t=&gt;`&lt;button class=&quot;chip ${S.themes.includes(t)?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;theme&quot; data-v=&quot;${t}&quot;&gt;${t}&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;div class=&quot;lbl&quot;&gt;Your language&lt;/div&gt;&lt;div class=&quot;wrapchips&quot;&gt;${LANGS.map(l=&gt;`&lt;button class=&quot;chip ${S.lang===l?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;lang&quot; data-v=&quot;${l}&quot;&gt;${l}&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;p class=&quot;muted small&quot; style=&quot;margin-top:12px&quot;&gt;Every session has a host who speaks your language, with AI as backup. A professional translator is available for an extra fee.&lt;/p&gt;`;
+    f=`&lt;div class=&quot;sfoot&quot;&gt;&lt;button class=&quot;btn full&quot; data-a=&quot;saveMatch&quot;&gt;Show my matches&lt;/button&gt;&lt;/div&gt;`;
+  }
+  else if(s.t===&#x27;translate&#x27;){
+    b=head(&#x27;AI translation backup&#x27;,&#x27;Used on your host’s device for an unclear word or local expression&#x27;)+`&lt;div class=&quot;row small&quot; style=&quot;margin-bottom:10px;gap:6px;flex-wrap:wrap&quot;&gt;&lt;span class=&quot;mt&quot;&gt;From: Portuguese&lt;/span&gt;&lt;span class=&quot;mt g&quot;&gt;To: English&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;chat&quot;&gt;${TR.slice(0,s.n||0).map(p=&gt;`&lt;div class=&quot;msg them&quot;&gt;&lt;span class=&quot;muted small&quot;&gt;${p[0]}&lt;/span&gt;&lt;br&gt;&lt;b&gt;${p[1]}&lt;/b&gt;&lt;/div&gt;`).join(&#x27;&#x27;)||&#x27;&lt;p class=&quot;muted small&quot;&gt;Your host uses this on their device when a word or local expression needs help. Audio is processed live and not stored.&lt;/p&gt;&#x27;}&lt;/div&gt;`;
+    f=`&lt;div class=&quot;sfoot&quot;&gt;&lt;button class=&quot;btn full ${s.on?&#x27;ghost&#x27;:&#x27;&#x27;}&quot; data-a=&quot;tstart&quot;&gt;${s.on?&#x27;Stop listening&#x27;:&#x27;Start listening&#x27;}&lt;/button&gt;&lt;/div&gt;`;
+  }
+  else if(s.t===&#x27;thanks&#x27;){
+    const bk=S.bookings[0],nm=bk.exp.senior.n.split(&#x27;,&#x27;)[0];
+    if(S.thanks){b=head(&#x27;Thank-you sent&#x27;)+`&lt;div class=&quot;card&quot;&gt;&lt;p&gt;${S.thanks.en}&lt;/p&gt;${S.thanks.loc?`&lt;p class=&quot;muted small&quot; style=&quot;margin-top:8px&quot;&gt;${S.thanks.loc}&lt;/p&gt;`:&#x27;&#x27;}&lt;/div&gt;&lt;p class=&quot;muted small&quot; style=&quot;margin-top:10px&quot;&gt;${bk.exp.partner} will read it to ${nm}.&lt;/p&gt;`;f=`&lt;div class=&quot;sfoot&quot;&gt;&lt;button class=&quot;btn full&quot; data-a=&quot;close&quot;&gt;Done&lt;/button&gt;&lt;/div&gt;`;}
+    else{const m=TY.find(x=&gt;x.en===(s.text||&#x27;&#x27;).trim());
+      b=head(`Thank ${nm}`,`${bk.exp.partner} reads every message to the storyteller.`)+`&lt;div class=&quot;lbl&quot; style=&quot;margin-top:0&quot;&gt;Start from a template&lt;/div&gt;&lt;div class=&quot;wrapchips&quot;&gt;${TY.map((t,i)=&gt;`&lt;button class=&quot;chip ${s.tpl===i?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;tpl&quot; data-v=&quot;${i}&quot;&gt;${t.l}&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;textarea id=&quot;tytext&quot; style=&quot;margin-top:10px&quot; placeholder=&quot;Write your message&quot;&gt;${s.text||&#x27;&#x27;}&lt;/textarea&gt;&lt;div class=&quot;opt&quot; style=&quot;margin-top:8px&quot;&gt;&lt;div class=&quot;grow&quot;&gt;&lt;b&gt;Translate with AI&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;${s.ai?(m?m.pt:&#x27;A Portuguese translation is added when you send.&#x27;):&#x27;Adds a Portuguese translation&#x27;}&lt;/p&gt;&lt;/div&gt;&lt;button class=&quot;sw&quot; role=&quot;switch&quot; aria-checked=&quot;${!!s.ai}&quot; aria-label=&quot;Translate with AI&quot; data-a=&quot;tyai&quot;&gt;&lt;/button&gt;&lt;/div&gt;`;
+      f=`&lt;div class=&quot;sfoot&quot;&gt;&lt;button class=&quot;btn full&quot; data-a=&quot;sendThanks&quot;&gt;${I(&#x27;heart&#x27;,&#x27;s&#x27;)}Send thank-you&lt;/button&gt;&lt;/div&gt;`;}
+  }
+  else if(s.t===&#x27;join&#x27;){
+    const J=S.join,MODS=[&#x27;Talking with older adults&#x27;,&#x27;Safety and emergencies&#x27;,&#x27;Privacy, consent and no filming&#x27;,&#x27;Live translation basics&#x27;];
+    b=head(&#x27;Join as a host or volunteer&#x27;,&#x27;Help travellers and residents understand each other.&#x27;)+`&lt;div class=&quot;lbl&quot; style=&quot;margin-top:0&quot;&gt;I want to join as&lt;/div&gt;&lt;div class=&quot;wrapchips&quot;&gt;${[&#x27;Student host (paid)&#x27;,&#x27;Local host (paid)&#x27;,&#x27;Community volunteer&#x27;,&#x27;Care partner organisation&#x27;].map(r=&gt;`&lt;button class=&quot;chip ${J.role===r?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;jrole&quot; data-v=&quot;${r}&quot;&gt;${r}&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
+    &lt;div class=&quot;lbl&quot;&gt;About you&lt;/div&gt;&lt;input id=&quot;jname&quot; class=&quot;inp&quot; placeholder=&quot;Full name or organisation&quot; value=&quot;${J.jname||&#x27;&#x27;}&quot;&gt;&lt;input id=&quot;jorg&quot; class=&quot;inp&quot; placeholder=&quot;University or association (optional)&quot; value=&quot;${J.jorg||&#x27;&#x27;}&quot;&gt;&lt;input id=&quot;jlangs&quot; class=&quot;inp&quot; placeholder=&quot;Languages you speak&quot; value=&quot;${J.jlangs||&#x27;&#x27;}&quot;&gt;
+    &lt;div class=&quot;lbl&quot;&gt;Training&lt;/div&gt;${MODS.map(m=&gt;`&lt;div class=&quot;opt ${J.mods[m]?&#x27;on&#x27;:&#x27;&#x27;}&quot;&gt;&lt;div class=&quot;grow&quot;&gt;&lt;b class=&quot;small&quot;&gt;${m}&lt;/b&gt;&lt;/div&gt;${J.mods[m]?`&lt;span class=&quot;ok-t&quot;&gt;${I(&#x27;check&#x27;,&#x27;s&#x27;)}Done&lt;/span&gt;`:`&lt;button class=&quot;btn sm ghost&quot; data-a=&quot;jmod&quot; data-v=&quot;${m}&quot;&gt;Start&lt;/button&gt;`}&lt;/div&gt;`).join(&#x27;&#x27;)}`;
+    f=`&lt;div class=&quot;sfoot&quot;&gt;&lt;button class=&quot;btn full&quot; data-a=&quot;sendJoin&quot; ${J.role?&#x27;&#x27;:&#x27;disabled&#x27;}&gt;${S.joined?&#x27;Update application&#x27;:&#x27;Send application&#x27;}&lt;/button&gt;&lt;/div&gt;`;
+  }
+  else if(s.t===&#x27;partner&#x27;){
+    const org=&#x27;Centro Sénior Memórias de Alfama&#x27;,share=S.bookings.reduce((a,x)=&gt;a+x.exp.price*x.guests*.12,0);
+    const sw=(n,k,l)=&gt;`&lt;div class=&quot;row sp&quot; style=&quot;padding:6px 0&quot;&gt;&lt;span class=&quot;small&quot;&gt;${l}&lt;/span&gt;&lt;button class=&quot;sw&quot; role=&quot;switch&quot; aria-checked=&quot;${S.residents[n][k]}&quot; aria-label=&quot;${n}: ${l}&quot; data-a=&quot;rtog&quot; data-v=&quot;${n}|${k}&quot;&gt;&lt;/button&gt;&lt;/div&gt;`;
+    b=head(&#x27;Care partner view&#x27;,&#x27;For care homes and associations&#x27;)+`&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;row sp&quot;&gt;&lt;div&gt;&lt;b&gt;${org}&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;Verified care partner&lt;/p&gt;&lt;/div&gt;&lt;span class=&quot;vc&quot;&gt;${I(&#x27;check&#x27;,&#x27;s&#x27;)}Agreement signed&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;stats&quot; style=&quot;margin-top:10px&quot;&gt;&lt;div class=&quot;stat&quot;&gt;&lt;b&gt;${S.bookings.length}&lt;/b&gt;&lt;span class=&quot;small muted&quot;&gt;sessions booked through the app&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;b&gt;${eur(share)}&lt;/b&gt;&lt;span class=&quot;small muted&quot;&gt;activity funding from those bookings&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;stat&quot;&gt;&lt;b&gt;${S.bookings.filter(x=&gt;x.pfb&amp;&amp;x.pfb.feel===&#x27;Enjoyed it&#x27;).length} of ${S.bookings.filter(x=&gt;x.pfb).length}&lt;/b&gt;&lt;span class=&quot;small muted&quot;&gt;sessions the resident enjoyed, from your feedback&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;lbl&quot;&gt;Upcoming sessions&lt;/div&gt;${S.bookings.length?S.bookings.map(x=&gt;`&lt;div class=&quot;card&quot; style=&quot;margin-bottom:8px&quot;&gt;&lt;b class=&quot;small&quot;&gt;${x.exp.title}&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;${x.date}, ${x.guests} guest${x.guests&gt;1?&#x27;s&#x27;:&#x27;&#x27;}, host ${x.exp.host.n}&lt;/p&gt;&lt;p class=&quot;small&quot; style=&quot;margin-top:4px&quot;&gt;Guest trust: ${trustLabel()}&lt;/p&gt;${x.pfb?`&lt;span class=&quot;ok-t&quot; style=&quot;margin-top:6px&quot;&gt;${I(&#x27;check&#x27;,&#x27;s&#x27;)}Feedback recorded: resident ${x.pfb.feel.toLowerCase()}&lt;/span&gt;`:x.done?`&lt;button class=&quot;btn sm&quot; style=&quot;margin-top:8px&quot; data-a=&quot;pfeed&quot; data-v=&quot;${x.id}&quot;&gt;Record resident feedback&lt;/button&gt;`:&#x27;&lt;p class=&quot;muted small&quot; style=&quot;margin-top:6px&quot;&gt;Feedback opens after the session.&lt;/p&gt;&#x27;}&lt;/div&gt;`).join(&#x27;&#x27;):&#x27;&lt;p class=&quot;muted small&quot;&gt;No sessions yet. Book one as a traveller to see it here.&lt;/p&gt;&#x27;}
+    &lt;div class=&quot;lbl&quot;&gt;Residents and consent&lt;/div&gt;&lt;p class=&quot;muted small&quot; style=&quot;margin-bottom:8px&quot;&gt;Changes apply in the app straight away. Residents can withdraw at any time.&lt;/p&gt;${TELLERS.map(([n,a,c])=&gt;`&lt;div class=&quot;card&quot; style=&quot;margin-bottom:8px&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;div class=&quot;av&quot; style=&quot;background:${c};width:36px;height:36px;font-size:14px&quot;&gt;${n[0]}&lt;/div&gt;&lt;b&gt;${n}, ${a}&lt;/b&gt;&lt;/div&gt;${sw(n,&#x27;part&#x27;,&#x27;Takes part in sessions&#x27;)}${sw(n,&#x27;media&#x27;,&#x27;Allows host photos&#x27;)}${sw(n,&#x27;pub&#x27;,&#x27;Stories visible in the app&#x27;)}&lt;/div&gt;`).join(&#x27;&#x27;)}`;
+  }
+  else if(s.t===&#x27;sponsor&#x27;){
+    b=head(&#x27;Become a sponsor&#x27;,&#x27;Support intergenerational tourism in Lisbon.&#x27;)+`&lt;select class=&quot;inp&quot; aria-label=&quot;Organisation type&quot;&gt;&lt;option&gt;Municipality or tourism board&lt;/option&gt;&lt;option&gt;Foundation or grant funder&lt;/option&gt;&lt;option&gt;Company (CSR or team days)&lt;/option&gt;&lt;/select&gt;&lt;input class=&quot;inp&quot; placeholder=&quot;Organisation name&quot;&gt;&lt;input class=&quot;inp&quot; type=&quot;email&quot; placeholder=&quot;Work email&quot;&gt;&lt;textarea placeholder=&quot;What would you like to support?&quot;&gt;&lt;/textarea&gt;`;
+    f=`&lt;div class=&quot;sfoot&quot;&gt;&lt;button class=&quot;btn full&quot; data-a=&quot;sendSponsor&quot;&gt;Send enquiry&lt;/button&gt;&lt;/div&gt;`;
+  }
+  else if(s.t===&#x27;pfeed&#x27;){
+    const bk=S.bookings.find(x=&gt;x.id===s.id),nm=rname(bk.exp);
+    const opts=(key,arr)=&gt;`&lt;div class=&quot;wrapchips&quot;&gt;${arr.map(o=&gt;`&lt;button class=&quot;chip ${s[key]===o?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;fset&quot; data-v=&quot;${key}|${o}&quot;&gt;${o}&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;`;
+    b=head(&#x27;Resident feedback&#x27;,`${bk.exp.title}, ${bk.date}`)+`&lt;p class=&quot;muted small&quot;&gt;Recorded by the care partner after talking with ${nm}. Only care staff and the coordinator see how the resident felt.&lt;/p&gt;&lt;div class=&quot;lbl&quot;&gt;How did ${nm} feel afterwards?&lt;/div&gt;${opts(&#x27;feel&#x27;,[&#x27;Enjoyed it&#x27;,&#x27;Neutral&#x27;,&#x27;Tired&#x27;,&#x27;Upset&#x27;])}&lt;div class=&quot;lbl&quot;&gt;Was the group respectful?&lt;/div&gt;${opts(&#x27;resp&#x27;,[&#x27;Yes&#x27;,&#x27;Some concerns&#x27;,&#x27;No&#x27;])}&lt;div class=&quot;lbl&quot;&gt;Rate the group&lt;/div&gt;&lt;div class=&quot;starpick&quot; style=&quot;justify-content:flex-start&quot;&gt;${[1,2,3,4,5].map(n=&gt;`&lt;button class=&quot;${n&lt;=(s.st||0)?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;fstar&quot; data-v=&quot;${n}&quot; aria-label=&quot;${n} stars&quot;&gt;${I(&#x27;star&#x27;,&#x27;l&#x27;)}&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;textarea id=&quot;ftext&quot; placeholder=&quot;Anything the team should know?&quot;&gt;${s.text||&#x27;&#x27;}&lt;/textarea&gt;`;
+    f=`&lt;div class=&quot;sfoot&quot;&gt;&lt;button class=&quot;btn ghost&quot; data-a=&quot;close&quot;&gt;Back&lt;/button&gt;&lt;button class=&quot;btn grow&quot; data-a=&quot;sendPfeed&quot; ${s.feel&amp;&amp;s.resp&amp;&amp;s.st?&#x27;&#x27;:&#x27;disabled&#x27;}&gt;Send feedback&lt;/button&gt;&lt;/div&gt;`;
+  }
+  else if(s.t===&#x27;hostv&#x27;){
+    b=head(&#x27;Host view&#x27;,&#x27;For hosts, after each session&#x27;)+(S.bookings.length?S.bookings.map(x=&gt;`&lt;div class=&quot;card&quot; style=&quot;margin-bottom:8px&quot;&gt;&lt;b class=&quot;small&quot;&gt;${x.exp.title}&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;${x.date}, ${x.guests} guest${x.guests&gt;1?&#x27;s&#x27;:&#x27;&#x27;}, booked by Emma Dal&lt;/p&gt;&lt;p class=&quot;small&quot; style=&quot;margin-top:4px&quot;&gt;Guest trust: ${trustLabel()}&lt;/p&gt;${x.hfb?`&lt;span class=&quot;ok-t&quot; style=&quot;margin-top:6px&quot;&gt;${I(&#x27;check&#x27;,&#x27;s&#x27;)}Group reviewed&lt;/span&gt;`:x.done?`&lt;button class=&quot;btn sm&quot; style=&quot;margin-top:8px&quot; data-a=&quot;hfeed&quot; data-v=&quot;${x.id}&quot;&gt;Review this group&lt;/button&gt;`:&#x27;&lt;p class=&quot;muted small&quot; style=&quot;margin-top:6px&quot;&gt;Review opens after the session.&lt;/p&gt;&#x27;}&lt;/div&gt;`).join(&#x27;&#x27;):&#x27;&lt;p class=&quot;muted small&quot;&gt;No sessions yet. Book one as a traveller to see it here.&lt;/p&gt;&#x27;);
+  }
+  else if(s.t===&#x27;hfeed&#x27;){
+    const bk=S.bookings.find(x=&gt;x.id===s.id);
+    b=head(&#x27;Review the group&#x27;,`${bk.exp.title}, ${bk.date}`)+`&lt;div class=&quot;lbl&quot; style=&quot;margin-top:0&quot;&gt;Rate the group&lt;/div&gt;&lt;div class=&quot;starpick&quot; style=&quot;justify-content:flex-start&quot;&gt;${[1,2,3,4,5].map(n=&gt;`&lt;button class=&quot;${n&lt;=(s.st||0)?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;fstar&quot; data-v=&quot;${n}&quot; aria-label=&quot;${n} stars&quot;&gt;${I(&#x27;star&#x27;,&#x27;l&#x27;)}&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;div class=&quot;lbl&quot;&gt;What went well&lt;/div&gt;&lt;div class=&quot;wrapchips&quot;&gt;${[&#x27;On time&#x27;,&#x27;Respectful&#x27;,&#x27;Followed the no-filming rule&#x27;,&#x27;Curious and engaged&#x27;].map(o=&gt;`&lt;button class=&quot;chip ${(s.tags||[]).includes(o)?&#x27;on&#x27;:&#x27;&#x27;}&quot; data-a=&quot;htag&quot; data-v=&quot;${o}&quot;&gt;${o}&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;textarea id=&quot;htext&quot; style=&quot;margin-top:10px&quot; placeholder=&quot;A short note about the group&quot;&gt;${s.text||&#x27;&#x27;}&lt;/textarea&gt;`;
+    f=`&lt;div class=&quot;sfoot&quot;&gt;&lt;button class=&quot;btn ghost&quot; data-a=&quot;close&quot;&gt;Back&lt;/button&gt;&lt;button class=&quot;btn grow&quot; data-a=&quot;sendHfeed&quot; ${s.st?&#x27;&#x27;:&#x27;disabled&#x27;}&gt;Post review&lt;/button&gt;&lt;/div&gt;`;
+  }
+  else if(s.t===&#x27;city&#x27;){
+    const C=[[&#x27;Lisboa&#x27;,&#x27;Portugal&#x27;,1],[&#x27;Porto&#x27;,&#x27;Portugal&#x27;],[&#x27;Barcelona&#x27;,&#x27;Spain&#x27;],[&#x27;Rome&#x27;,&#x27;Italy&#x27;],[&#x27;Kraków&#x27;,&#x27;Poland&#x27;],[&#x27;Berlin&#x27;,&#x27;Germany&#x27;]];
+    b=head(&#x27;Choose a city&#x27;,&#x27;Stories, hosts and local partners change with each city.&#x27;)+C.map(([c,k,live])=&gt;`&lt;div class=&quot;opt ${live?&#x27;on&#x27;:&#x27;&#x27;}&quot;&gt;&lt;div class=&quot;sicon&quot;&gt;${I(&#x27;pin&#x27;)}&lt;/div&gt;&lt;div class=&quot;grow&quot;&gt;&lt;b&gt;${c}, ${k}&lt;/b&gt;&lt;p class=&quot;muted small&quot;&gt;${live?&#x27;Current location. Live now.&#x27;:&#x27;Coming soon&#x27;}&lt;/p&gt;&lt;/div&gt;${live?`&lt;span class=&quot;ok-t&quot;&gt;${I(&#x27;check&#x27;,&#x27;s&#x27;)}Selected&lt;/span&gt;`:`&lt;button class=&quot;btn sm ghost&quot; data-a=&quot;cityNotify&quot; data-v=&quot;${c}&quot;&gt;Notify me&lt;/button&gt;`}&lt;/div&gt;`).join(&#x27;&#x27;);
+  }
+  B.innerHTML=b;F.innerHTML=f;
+}
+
+function nextSat(){const d=new Date();d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));return d.toLocaleDateString(&#x27;en-GB&#x27;,{weekday:&#x27;short&#x27;,day:&#x27;numeric&#x27;,month:&#x27;short&#x27;});}
+function toast(m){const t=document.getElementById(&#x27;toast&#x27;);t.innerHTML=I(&#x27;check&#x27;,&#x27;s&#x27;)+m;t.classList.add(&#x27;on&#x27;);clearTimeout(t._h);t._h=setTimeout(()=&gt;t.classList.remove(&#x27;on&#x27;),2600);}
+
+/* ---------- events ---------- */
+document.addEventListener(&#x27;click&#x27;,ev=&gt;{
+  const el=ev.target.closest(&#x27;[data-a]&#x27;);if(!el)return;
+  const a=el.dataset.a,v=el.dataset.v,s=S.sheet;
+  switch(a){
+    case &#x27;tab&#x27;:stopPlay();S.view=v;if(s)closeSheet();render();document.getElementById(&#x27;screen&#x27;).scrollTop=0;break;
+    case &#x27;area&#x27;:S.area=v;render();break;
+    case &#x27;clearFilters&#x27;:S.area=&#x27;All&#x27;;S.q=&#x27;&#x27;;render();break;
+    case &#x27;cat&#x27;:S.cat=v;render();break;
+    case &#x27;detail&#x27;:{const i=DSEATS[v].findIndex(n=&gt;n&gt;0);openSheet({t:&#x27;detail&#x27;,exp:v,di:i&lt;0?null:i});break;}
+    case &#x27;pickDate&#x27;:s.di=+v;renderSheet();break;
+    case &#x27;waitlist&#x27;:{const k=s.exp+v;S.wait[k]=!S.wait[k];renderSheet();toast(S.wait[k]?(S.premium?&#x27;You’re on the waitlist with Premium priority.&#x27;:&#x27;You’re on the waitlist. We’ll message you if a seat opens.&#x27;):&#x27;Removed from the waitlist&#x27;);break;}
+    case &#x27;book&#x27;:{const di=s&amp;&amp;s.di!=null?s.di:0;S.guests=Math.max(1,Math.min(S.guests,DSEATS[v][di]||1));openSheet({t:&#x27;book&#x27;,exp:v,di,step:verified()?2:1});break;}
+    case &#x27;kyc&#x27;:openSheet({t:&#x27;kyc&#x27;});break;
+    case &#x27;close&#x27;:closeSheet();break;
+    case &#x27;scan&#x27;:S.kyc[v]=&#x27;busy&#x27;;renderSheet();setTimeout(()=&gt;{S.kyc[v]=true;if(S.sheet)renderSheet();},1300);break;
+    case &#x27;coc&#x27;:S.kyc.code=el.checked;renderSheet();break;
+    case &#x27;step2&#x27;:s.step=2;renderSheet();document.getElementById(&#x27;sbody&#x27;).scrollTop=0;break;
+    case &#x27;step1&#x27;:s.step=1;renderSheet();break;
+    case &#x27;guests&#x27;:S.guests=Math.max(1,Math.min(4,DSEATS[s.exp][s.di],S.guests+ +v));renderSheet();break;
+    case &#x27;tg&#x27;:S[v]=!S[v];renderSheet();break;
+    case &#x27;tr&#x27;:S.tr=v;renderSheet();break;
+    case &#x27;applyGift&#x27;:{const c=(document.getElementById(&#x27;gcode&#x27;).value||&#x27;&#x27;).trim().toUpperCase();const ok=redeem(c);if(ok)toast(`Gift card applied, ${eur(ok)}`);else toast(c?&#x27;That code is not valid or was already used&#x27;:&#x27;Enter a gift code first&#x27;);renderSheet();break;}
+    case &#x27;confirm&#x27;:{const e=EXPS.find(x=&gt;x.id===s.exp);const tickets=e.price*S.guests,sub=tickets+(S.memory?12:0)+(S.premAdd&amp;&amp;!S.premium?9.99:0)+(S.tr===&#x27;pro&#x27;?pro(e):0),cr=Math.min(S.credit,sub);
+      S.credit-=cr;const bk={id:&#x27;NS-&#x27;+Math.random().toString(36).slice(2,7).toUpperCase(),exp:e,guests:S.guests,memory:S.memory,date:dates()[s.di]+&#x27;, &#x27;+e.plan[0][0],total:sub-cr};
+      S.bookings.unshift(bk);DSEATS[e.id][s.di]-=S.guests;if(S.premAdd){S.premium=true;S.premAdd=false;}if(S.memory)S.vault=&#x27;processing&#x27;;
+      S.impact.hours+=e.hrs*S.guests;S.impact.sessions++;S.pendingReview={title:e.title,exp:e,bid:bk.id};
+      openSheet({t:&#x27;done&#x27;});chrome();break;}
+    case &#x27;toPass&#x27;:S.view=&#x27;pass&#x27;;closeSheet();break;
+    case &#x27;deliver&#x27;:S.vault=&#x27;ready&#x27;;S.impact.stories++;render();toast(&#x27;Memory Pack delivered&#x27;);break;
+    case &#x27;play&#x27;:togglePlay(v);break;
+    case &#x27;premium&#x27;:openSheet({t:&#x27;premium&#x27;});break;
+    case &#x27;plan&#x27;:S.plan=v;renderSheet();break;
+    case &#x27;subscribe&#x27;:S.premium=true;closeSheet();toast(S.plan===&#x27;month&#x27;?&#x27;Premium started&#x27;:&#x27;Trip pass added&#x27;);break;
+    case &#x27;story&#x27;:{const st=STORIES.find(x=&gt;x.id===v);if(S.premium||st.free)openSheet({t:&#x27;story&#x27;,id:v});else openSheet({t:&#x27;premium&#x27;});break;}
+    case &#x27;chat&#x27;:openSheet({t:&#x27;chat&#x27;});break;
+    case &#x27;send&#x27;:{const i=document.getElementById(&#x27;cmsg&#x27;);const t=i.value.trim();if(!t)break;S.chat.push({m:&#x27;me&#x27;,t});renderSheet();setTimeout(()=&gt;{S.chat.push({m:&#x27;them&#x27;,t:&#x27;Good question. Wear comfortable shoes, there are a lot of stairs. See you at the bakery.&#x27;});if(S.sheet&amp;&amp;S.sheet.t===&#x27;chat&#x27;)renderSheet();},900);break;}
+    case &#x27;gift&#x27;:S.gift.tab=v;S.gift.made=null;openSheet({t:&#x27;gift&#x27;});break;
+    case &#x27;gtab&#x27;:S.gift.tab=v;renderSheet();break;
+    case &#x27;gamt&#x27;:S.gift.amt=+v;renderSheet();break;
+    case &#x27;newGift&#x27;:S.gift.made=null;renderSheet();break;
+    case &#x27;buyGift&#x27;:{const code=&#x27;GIFT-&#x27;+Math.random().toString(36).slice(2,6).toUpperCase()+&#x27;-&#x27;+S.gift.amt;S.codes[code]=S.gift.amt;S.gift.made={amt:S.gift.amt,code,to:document.getElementById(&#x27;gto&#x27;).value.trim(),email:document.getElementById(&#x27;gemail&#x27;).value.trim()};renderSheet();toast(&#x27;Gift card bought&#x27;);break;}
+    case &#x27;redeem&#x27;:{const c=(document.getElementById(&#x27;rcode&#x27;).value||&#x27;&#x27;).trim().toUpperCase();const ok=redeem(c);toast(ok?`Redeemed, ${eur(ok)} added to your wallet`:&#x27;That code is not valid or was already used&#x27;);renderSheet();break;}
+    case &#x27;cbook&#x27;:openSheet({t:&#x27;cbook&#x27;,id:v,day:&#x27;Tomorrow&#x27;,q:2});break;
+    case &#x27;cday&#x27;:s.day=v;renderSheet();break;
+    case &#x27;cq&#x27;:s.q=Math.max(1,Math.min(6,s.q+ +v));renderSheet();break;
+    case &#x27;cconfirm&#x27;:S.cBooked[s.id]=true;closeSheet();toast(&#x27;Booked in app&#x27;);break;
+    case &#x27;cqr&#x27;:openSheet({t:&#x27;cqr&#x27;,id:v});break;
+    case &#x27;safety&#x27;:{const mode=v||null;openSheet({t:&#x27;safety&#x27;,mode});if(mode===&#x27;call&#x27;)setTimeout(()=&gt;{if(S.sheet&amp;&amp;S.sheet.mode===&#x27;call&#x27;){S.sheet.connected=true;renderSheet();}},1600);break;}
+    case &#x27;rcat&#x27;:s.cat=v;renderSheet();break;
+    case &#x27;sendReport&#x27;:{const n=&#x27;R-&#x27;+Math.floor(1000+Math.random()*9000);closeSheet();toast(`Report ${n} sent to the coordinator`);break;}
+    case &#x27;doStop&#x27;:s.stopped=true;renderSheet();break;
+    case &#x27;rv&#x27;:S.rv=v;render();break;
+    case &#x27;review&#x27;:openSheet({t:&#x27;review&#x27;});break;
+    case &#x27;rstar&#x27;:s.st=+v;renderSheet();break;
+    case &#x27;match&#x27;:openSheet({t:&#x27;match&#x27;});break;
+    case &#x27;theme&#x27;:{const i=S.themes.indexOf(v);if(i&gt;-1)S.themes.splice(i,1);else S.themes.push(v);renderSheet();break;}
+    case &#x27;lang&#x27;:S.lang=v;renderSheet();break;
+    case &#x27;saveMatch&#x27;:S.matched=true;closeSheet();toast(&#x27;Matches updated&#x27;);break;
+    case &#x27;translate&#x27;:openSheet({t:&#x27;translate&#x27;,n:0,on:false});break;
+    case &#x27;tstart&#x27;:{if(s.on){s.on=false;clearInterval(tTimer);renderSheet();break;}s.on=true;if(s.n&gt;=TR.length)s.n=0;renderSheet();tTimer=setInterval(()=&gt;{const c=S.sheet;if(!c||c.t!==&#x27;translate&#x27;){clearInterval(tTimer);return;}c.n++;if(c.n&gt;=TR.length){c.on=false;clearInterval(tTimer);}renderSheet();const l=document.getElementById(&#x27;sbody&#x27;);l.scrollTop=l.scrollHeight;},1800);break;}
+    case &#x27;thanks&#x27;:openSheet({t:&#x27;thanks&#x27;});break;
+    case &#x27;tpl&#x27;:s.tpl=+v;s.text=TY[+v].en;renderSheet();break;
+    case &#x27;tyai&#x27;:s.ai=!s.ai;renderSheet();break;
+    case &#x27;sendThanks&#x27;:{const t=(s.text||&#x27;&#x27;).trim()||TY[0].en;const m=TY.find(x=&gt;x.en===t);S.thanks={en:t,loc:s.ai?(m?m.pt:&#x27;A Portuguese translation was added.&#x27;):null};renderSheet();toast(&#x27;Thank-you sent&#x27;);break;}
+    case &#x27;rsvp&#x27;:S.rsvp[v]=!S.rsvp[v];render();if(S.rsvp[v])toast(&#x27;You’re going&#x27;);break;
+    case &#x27;join&#x27;:openSheet({t:&#x27;join&#x27;});break;
+    case &#x27;jrole&#x27;:S.join.role=v;renderSheet();break;
+    case &#x27;jmod&#x27;:S.join.mods[v]=true;renderSheet();break;
+    case &#x27;sendJoin&#x27;:S.joined={role:S.join.role,done:Object.values(S.join.mods).filter(Boolean).length};closeSheet();toast(&#x27;Application sent&#x27;);break;
+    case &#x27;follow&#x27;:S.follow[v]=!S.follow[v];render();if(S.follow[v])toast(`Following ${v}. You’ll hear when a new story is shared.`);break;
+    case &#x27;notify&#x27;:S.notify=!S.notify;render();break;
+    case &#x27;role&#x27;:S.role=v;render();document.getElementById(&#x27;screen&#x27;).scrollTop=0;break;
+    case &#x27;partner&#x27;:openSheet({t:&#x27;partner&#x27;});break;
+    case &#x27;rtog&#x27;:{const [n,k]=v.split(&#x27;|&#x27;);S.residents[n][k]=!S.residents[n][k];render();break;}
+    case &#x27;sponsor&#x27;:openSheet({t:&#x27;sponsor&#x27;});break;
+    case &#x27;sendSponsor&#x27;:closeSheet();toast(&#x27;Enquiry sent&#x27;);break;
+    case &#x27;city&#x27;:openSheet({t:&#x27;city&#x27;});break;
+    case &#x27;cityNotify&#x27;:toast(`We’ll let you know when ${v} launches.`);break;
+    case &#x27;complete&#x27;:S.bookings[0].done=true;render();toast(&#x27;Session completed. Reviews are now open.&#x27;);break;
+    case &#x27;pfeed&#x27;:openSheet({t:&#x27;pfeed&#x27;,id:v});break;
+    case &#x27;fset&#x27;:{const [k,o]=v.split(&#x27;|&#x27;);s[k]=o;renderSheet();break;}
+    case &#x27;fstar&#x27;:s.st=+v;renderSheet();break;
+    case &#x27;sendPfeed&#x27;:{const bk=S.bookings.find(x=&gt;x.id===s.id);bk.pfb={feel:s.feel,resp:s.resp};S.reviews.partner.unshift({who:bk.exp.partner,st:s.st,t:(s.text||&#x27;&#x27;).trim()||(s.resp===&#x27;Yes&#x27;?&#x27;A respectful, attentive group.&#x27;:&#x27;The coordinator followed up with the group.&#x27;)});const alert=s.feel===&#x27;Upset&#x27;||s.resp!==&#x27;Yes&#x27;;closeSheet();toast(alert?&#x27;Feedback sent. The coordinator has been alerted.&#x27;:&#x27;Feedback sent&#x27;);break;}
+    case &#x27;hostv&#x27;:openSheet({t:&#x27;hostv&#x27;});break;
+    case &#x27;hfeed&#x27;:openSheet({t:&#x27;hfeed&#x27;,id:v});break;
+    case &#x27;htag&#x27;:{s.tags=s.tags||[];const i=s.tags.indexOf(v);if(i&gt;-1)s.tags.splice(i,1);else s.tags.push(v);renderSheet();break;}
+    case &#x27;sendHfeed&#x27;:{const bk=S.bookings.find(x=&gt;x.id===s.id);bk.hfb=true;S.reviews.received.unshift({who:bk.exp.host.n+&#x27;, host&#x27;,st:s.st,t:(s.text||&#x27;&#x27;).trim()||((s.tags||[]).join(&#x27;, &#x27;)||&#x27;Thank you for coming.&#x27;)});closeSheet();toast(&#x27;Review posted&#x27;);break;}
+    case &#x27;sendReview&#x27;:{const pr=S.pendingReview,t=(s.rv||&#x27;&#x27;).trim()||&#x27;A morning I won’t forget.&#x27;,w=(s.word||&#x27;&#x27;).trim();S.reviews.given.unshift({who:pr.exp.host.n+&#x27;, host&#x27;,st:s.st,t,word:w?{to:rname(pr.exp),t:w}:null});S.pendingReview=null;closeSheet();toast(w?&#x27;Review posted. Your words will be passed on.&#x27;:&#x27;Review posted&#x27;);break;}
+  }
+});
+function redeem(c){if(c&amp;&amp;S.codes[c]&amp;&amp;!S.used[c]){S.used[c]=true;S.credit+=S.codes[c];return S.codes[c];}return 0;}
+document.addEventListener(&#x27;input&#x27;,ev=&gt;{const id=ev.target.id;if(id===&#x27;tytext&#x27;&amp;&amp;S.sheet)S.sheet.text=ev.target.value;if((id===&#x27;ftext&#x27;||id===&#x27;htext&#x27;)&amp;&amp;S.sheet)S.sheet.text=ev.target.value;if(id===&#x27;rvtext&#x27;&amp;&amp;S.sheet)S.sheet.rv=ev.target.value;if(id===&#x27;rvword&#x27;&amp;&amp;S.sheet)S.sheet.word=ev.target.value;if([&#x27;jname&#x27;,&#x27;jorg&#x27;,&#x27;jlangs&#x27;].includes(id))S.join[id]=ev.target.value;if(ev.target.id===&#x27;q&#x27;){S.q=ev.target.value;document.getElementById(&#x27;results&#x27;).innerHTML=results();}});
+document.addEventListener(&#x27;keydown&#x27;,ev=&gt;{if(ev.key===&#x27;Escape&#x27;&amp;&amp;S.sheet)closeSheet();if(ev.key===&#x27;Enter&#x27;&amp;&amp;ev.target.id===&#x27;cmsg&#x27;)document.querySelector(&#x27;[data-a=&quot;send&quot;]&#x27;).click();});
+render();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></div>
+<script>
+const PAL={
+  a:{s1:'#F3C9A3',s2:'#F7E7D2',sun:'#E9A66F',roof:'#B4572F',win:'#2F4A3D',door:'#1F4D3A',walls:['#F2E3C6','#E7B98F','#FFF6E6','#CFE0D2','#EFD2A4']},
+  b:{s1:'#BFD8CF',s2:'#EEF3E8',sun:'#F4D58D',roof:'#A9542F',win:'#3A3A33',door:'#7B3E23',walls:['#F6E8CF','#DDE9DB','#F2C7A6','#FFF8EC']},
+  c:{s1:'#E9B8A3',s2:'#F6DFC9',sun:'#FFF1D6',roof:'#8C3F22',win:'#1F4D3A',door:'#1F4D3A',walls:['#3F6E59','#F5E6CC','#E4A47F','#F9F0E1']},
+  d:{s1:'#9FB9C8',s2:'#E8D9C5',sun:'#F6B880',roof:'#6B3A26',win:'#F7D9A8',door:'#22332B',walls:['#D9C3A5','#B7CBBE','#EFD9BC','#C9876A']}
+};
+function art(id,p){
+  const H=[62,80,55,86,68,74,58,82];let h='';
+  for(let i=0;i<8;i++){const x=i*41-6,w=40,ht=H[(i+id)%8],y=160-ht,wall=p.walls[(i+id)%p.walls.length];
+    h+=`<rect x="${x}" y="${y}" width="${w}" height="${ht}" fill="${wall}"/><path d="M${x-2} ${y}L${x+w/2} ${y-13}L${x+w+2} ${y}Z" fill="${p.roof}"/><rect x="${x+8}" y="${y+14}" width="8" height="11" rx="1.5" fill="${p.win}"/><rect x="${x+24}" y="${y+14}" width="8" height="11" rx="1.5" fill="${p.win}"/><rect x="${x+15}" y="${y+ht-20}" width="10" height="20" rx="5" fill="${p.door}"/>`;}
+  const g='g'+id+p.s1.slice(1);
+  return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.s1}"/><stop offset="1" stop-color="${p.s2}"/></linearGradient></defs><rect width="320" height="160" fill="url(#${g})"/><circle cx="262" cy="42" r="20" fill="${p.sun}"/>${h}`;
+}
+const hero=document.getElementById('heroArt');hero.setAttribute('viewBox','0 0 320 160');hero.setAttribute('preserveAspectRatio','xMidYMid slice');hero.innerHTML=art(0,PAL.a);
+
+const S=[
+ ['A Morning of Stories in Alfama','Lurdes, 81, former seamstress','Alfama','Everyday life',35,'2.5 hrs','English, French',PAL.a,0],
+ ['The Day of the Carnations, 25 April 1974','Manuel, 86, retired tram driver','Graça','History',35,'2.5 hrs','English, German',PAL.c,1],
+ ['Growing Up Under the Estado Novo','Conceição, 89, former teacher','Alfama','History',30,'2 hrs','English, Spanish',PAL.b,5],
+ ['Leaving and Coming Back','António, 82, worked in Paris for 20 years','Cais do Sodré','History',35,'2.5 hrs','English, French',PAL.d,3],
+ ['Santo António Festivals in Graça','Fernanda, 84, festival organiser','Graça','Traditions',35,'2.5 hrs','English, German',PAL.c,4],
+ ['Old Trades of the Lisbon Docks','Joaquim, 79, retired ferry mechanic','Cais do Sodré','Old trades',30,'2.5 hrs','English, Spanish',PAL.d,6],
+ ['How Mouraria Changed','Armando, 77, former cinema projectionist','Mouraria','Everyday life',28,'2 hrs','English, Italian',PAL.b,2]
+];
+document.getElementById('sessionGrid').innerHTML=S.map(s=>`<article class="sess"><svg class="art" viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art(s[8],s[7])}</svg><div class="body"><p class="theme">${s[3]}, ${s[2]}</p><h3>${s[0]}</h3><p class="who">With ${s[1]}</p><div class="meta" style="margin-top:4px"><span class="mt">${s[5]}</span><span class="mt">Max 4 guests</span><span class="mt">Into ${s[6]}</span></div><div class="foot"><span class="price">€${s[4]}</span><a class="btn ghost" style="padding:8px 14px;font-size:.9rem" href="#app" data-app>Book</a></div></div></article>`).join('');
+
+const T=[
+ ['Verification','Every tourist, host and care partner is checked before the first session.','<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M14 10h4M14 14h4M5 16c.5-1 1.6-1.5 3-1.5s2.5.5 3 1.5"/>'],
+ ['Small, supervised groups','Never more than 4 guests, with the care partner present for every story.','<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'],
+ ['Consent first','Residents take part voluntarily and can pause, withdraw or hide their stories at any time.','<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>'],
+ ['No personal filming','Only your host takes a few pre-approved photos, and only of people who said yes.','<path d="m2 2 20 20"/><path d="M7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16"/><path d="M9.5 4h5L17 7h3a2 2 0 0 1 2 2v7.5"/><path d="M14.12 15.12A3 3 0 1 1 9.88 10.88"/>'],
+ ['Two-way reviews','Tourists, hosts and care homes review each other. Storytellers are never rated.','<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'],
+ ['Insured sessions','Civil liability and personal accident cover for every session.','<path d="M22 12a10 10 0 0 0-20 0Z"/><path d="M12 12v8a2 2 0 0 0 4 0M12 2v1"/>']
+];
+document.getElementById('trustGrid').innerHTML=T.map(t=>`<div class="card"><div class="tic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${t[2]}</svg></div><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('');
+
+const ov=document.getElementById('appov');
+function openApp(){ov.classList.add('on');document.body.classList.add('lock');}
+function closeApp(){ov.classList.remove('on');document.body.classList.remove('lock');if(location.hash==='#app')history.replaceState(null,'',location.pathname+location.search);}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-app]');if(a){e.preventDefault();history.replaceState(null,'','#app');openApp();}});
+document.getElementById('appclose').addEventListener('click',closeApp);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))closeApp();});
+function checkHash(){if(location.hash==='#app')openApp();else if(ov.classList.contains('on'))closeApp();}
+window.addEventListener('hashchange',checkHash);checkHash();
+</script>
+</body>
+</html>
